@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher area · DIL &amp; DENKLEM (offline)</title>
+<meta name="claude:search" content="The teacher area of a set of English games for young learners: PIN login, classes and students, a heatmap of each student's accuracy per skill, class needs with advice, most-missed words, grammar levels, CSV export and backup. Data stays on the device.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Theme: the institute's blue and orange, fonts, page basics, header bar. Light and dark. */
+:root{color-scheme:light dark;--bg:light-dark(#fff4e6,#0b1a2e);--ink:light-dark(#102a43,#eef4ff);--card:light-dark(#ffffff,#14304f);--soft:light-dark(#52606d,#a9bcd6);--blue:#1864ab;--sky:#339af0;--or:#f76707;--sun:#ffa94d;--ok:#2f9e44;--no:#e03131;--line:light-dark(#ffd8a8,#23466e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:4px solid var(--or);outline-offset:3px}
+h1,h2,h3{line-height:1.05;margin:0}
+.tr{color:var(--soft);font-size:15px;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{position:relative;overflow:hidden;background:light-dark(linear-gradient(#74c0fc,#d0ebff 72%),linear-gradient(#0b1638,#1c3d6e 72%));min-height:300px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 16px 0}
+.sunb{position:absolute;top:22px;right:8%;width:84px;height:84px;border-radius:50%;background:light-dark(var(--or),#f1f3f5);box-shadow:0 0 0 14px light-dark(#ffa94d66,#f1f3f522)}
+.hero h1{position:relative;font-size:clamp(36px,7vw,56px);font-weight:800;color:light-dark(var(--blue),#fff)}
+.hero .sub{position:relative;font-size:19px;color:light-dark(#1c4f80,#cfe3ff);margin:4px 0 0}
+.hills{position:relative;width:100%;height:150px;margin-top:18px}
+.hills::before,.hills::after{content:"";position:absolute;bottom:0;border-radius:50% 50% 0 0}
+.hills::before{height:120px;background:light-dark(#69db7c,#1f5a2a);left:-20%;right:30%}
+.hills::after{height:95px;background:light-dark(#40c057,#173f20);left:35%;right:-20%}
+.herd{position:absolute;inset:auto 0 30px;display:flex;justify-content:center;gap:clamp(6px,3vw,28px);z-index:1;font-size:clamp(34px,7vw,58px)}
+.herd span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.herd span:nth-child(2n){animation-delay:.6s}.herd span:nth-child(3n){animation-delay:1.1s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+</style>
+<style>
+/* Shared pieces: buttons, answer options, timer, progress, cards, dialogs. */
+.grades{background:var(--blue);padding:26px 0 34px}
+.grades h2{color:#fff;font-size:30px;text-align:center}
+.grades .tr{color:#d0ebff;text-align:center;margin-bottom:18px}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.gc{background:var(--card);border-radius:22px;padding:18px;text-align:start;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 0 #0e3f6e;transition:transform .15s}
+.gc:hover{transform:translateY(-3px)}
+.gc b{font-size:30px;font-weight:800;line-height:1}
+.gc .n{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--or);color:#fff;font-size:26px;font-weight:800}
+.gc .bank{font-weight:800;color:var(--or);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips i{font-style:normal;font-size:14px;background:light-dark(#fff4e6,#1c3d6e);border-radius:999px;padding:2px 10px}
+.foot{text-align:center;padding:18px 16px 30px;color:var(--soft);font-size:15px}
+.tog{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;border:2px solid var(--line)}
+.tog svg{width:22px;height:22px}
+
+.bar{background:var(--blue);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.ib{width:44px;height:44px;border-radius:14px;background:#ffffff26;display:grid;place-items:center;flex:none}
+.ib svg{width:24px;height:24px}
+.bt{flex:1;line-height:1.1}.bt b{display:block;font-size:19px}.bt span{font-size:14px;color:#d0ebff}
+.sc{display:flex;align-items:center;gap:3px;background:var(--or);color:#fff;border-radius:999px;padding:4px 10px;font-weight:800;flex:none}
+.sc svg{width:20px;height:20px}
+.fire{background:#ffe8cc;color:#d9480f;border-radius:999px;padding:4px 10px;font-weight:800;flex:none;animation:pop .4s}
+.pg{display:flex;gap:4px;padding:8px 12px;background:light-dark(#d0ebff,#13294a)}
+.pg i{flex:1;height:10px;border-radius:99px;background:light-dark(#fff,#23466e)}
+.pg i.ok{background:var(--ok)}.pg i.no{background:var(--no)}.pg i.now{background:var(--or)}
+
+.stage{max-width:820px;margin:0 auto;padding:14px 16px 40px;text-align:center}
+.top{display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto 10px}
+.mas{font-size:46px;line-height:1;flex:none;animation:bob 2s ease-in-out infinite}
+.bub{flex:1;background:var(--card);border-radius:18px;padding:6px 12px;text-align:start;font-weight:800;font-size:18px;line-height:1.2;position:relative;border:2px solid var(--line)}
+.bub small{display:block;font-weight:600;color:var(--soft);font-size:14px}
+.clock{display:flex;align-items:center;gap:6px;flex:none;width:clamp(110px,30vw,180px)}
+.ct{flex:1;height:14px;border-radius:99px;background:light-dark(#ffe8cc,#23466e);overflow:hidden}
+.ct div{height:100%;width:100%;border-radius:99px;background:var(--sky);transition:width .1s linear,background .3s}
+.clock span{font-weight:800;font-size:18px;min-width:2em;text-align:end}
+.pr{font-size:clamp(22px,4.4vw,32px);font-weight:800;line-height:1.15;margin:0}
+.box{font-size:clamp(20px,3.8vw,26px);font-weight:700;background:var(--card);border-radius:20px;padding:14px 18px;margin:8px 0 4px;border:3px dashed var(--sky)}
+.hear{display:inline-flex;align-items:center;gap:6px;background:var(--sky);color:#fff;border-radius:999px;padding:6px 16px;min-height:44px;margin-top:8px;font-weight:700}
+.hear svg{width:22px;height:22px}
+.big{font-size:clamp(92px,21vw,146px);line-height:1.1;margin:6px 0 0;display:inline-block;animation:pop .45s ease-out,wig 3s ease-in-out .6s infinite;transition:transform .5s ease-in,opacity .5s}
+.word{font-size:clamp(34px,7vw,50px);font-weight:800;color:var(--or);margin:10px 0 0}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.1)}}
+@keyframes wig{0%,90%,100%{rotate:0deg}93%{rotate:-6deg}97%{rotate:6deg}}
+.cap{min-height:40px;font-size:28px;font-weight:800;color:var(--ok);line-height:1.2;margin-top:4px}
+.cap.bad{color:var(--no)}
+.ot,.rtr{display:none;font-size:15px;font-weight:600;line-height:1.2;opacity:.9}
+.rtr{font-size:16px;color:var(--soft);margin:4px 0 0}
+.stage.done .ot,.stage.done .rtr{display:block}
+.opts{display:grid;gap:12px;margin-top:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.long{grid-template-columns:1fr}
+.opt{background:var(--card);border-radius:20px;padding:14px 10px;min-height:68px;font-size:clamp(20px,4vw,26px);font-weight:700;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .12s}
+.opts.long .opt{font-size:19px;text-align:start;align-items:flex-start;padding:14px 18px}
+.opt:active{transform:translateY(3px)}
+.oe{font-size:clamp(46px,10vw,64px);line-height:1}
+.opt.ok{background:var(--ok);color:#fff;box-shadow:0 5px 0 #1e6b2f}
+.opt.no{background:var(--no);color:#fff;box-shadow:0 5px 0 #a51d1d;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.opts.done .opt:not(.ok):not(.no){opacity:.45}
+.tf .opt{font-size:28px;min-height:84px}
+.homes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.home{background:var(--card);border-radius:22px;padding:12px 6px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:clamp(19px,4vw,24px);line-height:1.1}
+.home svg{width:clamp(64px,16vw,96px);height:auto}
+.home small{color:inherit}
+.home.ok{background:var(--ok);color:#fff}
+.home.no{background:var(--no);color:#fff;animation:shake .4s}
+.slots{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.slot{width:clamp(38px,10vw,56px);height:clamp(48px,12vw,64px);border-radius:14px;border:3px dashed var(--or);font-size:30px;font-weight:800;display:grid;place-items:center;background:var(--card)}
+.slot.f{border-style:solid}
+.slots.ok .slot{background:var(--ok);color:#fff;border-color:var(--ok)}
+.slots.no .slot{background:var(--no);color:#fff;border-color:var(--no);animation:shake .4s}
+.tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.tile{width:clamp(48px,11vw,60px);height:clamp(48px,11vw,60px);border-radius:16px;background:var(--sun);color:#102a43;font-size:30px;font-weight:800;box-shadow:0 5px 0 #e8590c}
+.tile:disabled{opacity:.25;box-shadow:none}
+.del{margin-top:14px;background:var(--card);border-radius:999px;padding:6px 18px;min-height:44px;border:2px solid var(--line);font-weight:700}
+.nx{margin-top:18px;min-height:64px}
+.go{position:relative;overflow:hidden;background:var(--or);color:#fff;border-radius:999px;padding:12px 40px;font-size:26px;font-weight:800;box-shadow:0 6px 0 #c2410c;min-height:56px}
+.go small{font-size:16px;font-weight:600;opacity:.9}
+.go.alt{background:var(--card);color:var(--ink);box-shadow:0 6px 0 var(--line)}
+.go.next{animation:pop .35s}
+.go .fill{position:absolute;inset:auto 0 0 0;height:6px;background:#ffffffaa;transform-origin:left;animation:drain var(--d,5s) linear forwards}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.intro{padding:30px 16px 50px;text-align:center;max-width:640px;margin:0 auto}
+.intro .ic{font-size:104px;line-height:1;animation:pop .5s}
+.intro h2{font-size:clamp(34px,7vw,48px);margin-top:8px}
+.intro p{margin:4px 0}
+.won{background:var(--card);border-radius:22px;padding:12px 16px;margin:0 0 18px;border:2px solid var(--line)}
+.stk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:40px;line-height:1.1;margin-top:4px}
+.stk span{animation:pop .5s backwards}
+.stars{display:flex;justify-content:center;gap:10px;margin:8px 0}
+.stars svg{width:clamp(60px,14vw,86px);height:auto;animation:pop .5s backwards}
+.stars svg:nth-child(2){animation-delay:.2s}.stars svg:nth-child(3){animation-delay:.4s}
+.rows{text-align:start;margin:18px 0;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:center;gap:10px;font-weight:700}
+.row .tk{height:16px;border-radius:99px;background:light-dark(#ffe8cc,#23466e);overflow:hidden;margin-top:2px}
+.row .tk div{height:100%;background:var(--ok);border-radius:99px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.cls{background:var(--or);color:#fff;padding:14px 0}
+.cls .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;text-align:center}
+.cls b{font-size:20px}
+.cb{background:#fff;color:var(--blue);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:800}
+.cb.dark{background:var(--blue);color:#fff}
+.cstart{display:block;margin:0 auto 18px;background:var(--or);color:#fff;border-radius:999px;padding:10px 28px;font-size:22px;font-weight:800;box-shadow:0 6px 0 #c2410c;min-height:52px}
+.panel{max-width:680px;margin:0 auto;padding:20px 16px 50px}
+.panel h2{font-size:24px;margin:22px 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 16px;min-height:48px;font-weight:800;font-size:18px}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.panel textarea,.panel input{width:100%;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);color:var(--ink)}
+.addrow{display:flex;gap:8px;align-items:stretch}
+.addrow button{flex:none;background:var(--or);color:#fff;border-radius:14px;padding:0 18px;font-weight:800;min-height:48px}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.names span{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:2px 4px 2px 12px;font-weight:700}
+.names button{width:32px;height:32px;border-radius:50%;font-weight:800}
+.panel details{margin-top:22px;background:var(--card);border-radius:16px;padding:10px 14px;border:2px solid var(--line)}
+.panel summary{font-weight:800;cursor:pointer;min-height:32px}
+.code{font-family:ui-monospace,monospace;font-size:14px;word-break:break-all;background:light-dark(#fff4e6,#0b1a2e);border-radius:10px;padding:8px;margin:6px 0;user-select:all}
+.err{color:var(--no);font-weight:700}
+.spin{font-size:clamp(40px,10vw,72px);font-weight:800;color:var(--blue);min-height:1.3em;line-height:1.2;margin-top:10px}
+.spin.done{color:var(--or);animation:pop .5s}
+.board{text-align:start;display:grid;gap:8px;margin:16px 0}
+.brow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:8px 12px;border:2px solid var(--line);font-weight:700}
+.brow .m{font-size:28px;text-align:center}
+.brow .nm{font-size:20px;overflow-wrap:anywhere}
+.brow .pts{font-size:18px;white-space:nowrap}
+.brow.top{border-color:var(--or)}
+.brow.wait{opacity:.6}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:10}
+.modal div{background:var(--card);border-radius:22px;padding:22px;max-width:420px;text-align:center}
+.modal h3{font-size:26px;margin-bottom:6px}
+@media(max-width:480px){.opts.n3:not(.img){grid-template-columns:1fr}.opts.n3 .opt{min-height:60px}.top{flex-wrap:wrap}.clock{width:100%}}
+
+/* counting and colour questions */
+.many{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 12px;max-width:560px;margin:8px auto 0;font-size:clamp(46px,10vw,70px);line-height:1.15}
+.many.n2,.many.n3{font-size:clamp(64px,14vw,96px)}
+.many span{display:inline-block;animation:pop .4s ease-out both}
+.many img,.paint img{width:1em;height:1em;vertical-align:middle}
+.paint span{display:inline-block}
+.gapw{font-size:clamp(30px,7vw,44px);font-weight:800;letter-spacing:.06em;font-family:ui-monospace,Menlo,Consolas,monospace}
+.gapw b{color:var(--or)}
+.defs{position:absolute;width:0;height:0}
+</style>
+<style>
+/* Styles for the home screen, profiles, results, the album and the three game modes. */
+
+/* ---------- home ---------- */
+.hero.small{min-height:0;padding:22px 16px 0}
+.hero.small .hills{height:70px;margin-top:14px}
+.hero.small .hills::before{height:60px}.hero.small .hills::after{height:46px}
+.me{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--card);border-radius:22px;padding:10px 14px;text-align:start;box-shadow:0 6px 0 #0e3f6e;width:min(100%,460px)}
+.me .av{font-size:46px;line-height:1;flex:none}
+.me .who{flex:1;display:flex;flex-direction:column;line-height:1.15}
+.me .who b{font-size:22px}
+.me .who small{color:var(--soft);font-size:14px}
+.me .chg{flex:none;font-weight:800;color:var(--or);font-size:15px;line-height:1.1;text-align:center}
+.me .chg small{color:var(--soft);font-weight:600}
+.xpbar{display:block;height:10px;border-radius:99px;background:light-dark(#ffe8cc,#23466e);overflow:hidden;margin-top:6px}
+.xpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--or),var(--sun));transition:width .8s}
+.xpbar.big{height:16px;margin:8px 0 4px}
+.band{background:var(--blue);padding:18px 0 22px;color:#fff}
+.band h2{font-size:22px;margin-bottom:8px}
+.seg.light button{background:#ffffff1f;border-color:#ffffff55;color:#fff}
+.seg.light button.on{background:var(--or);border-color:var(--or)}
+.daily{display:flex;align-items:center;gap:14px;margin-top:14px;width:100%;background:#ffffff1a;border:2px dashed #ffffff88;border-radius:20px;padding:10px 14px;color:#fff;text-align:start}
+.daily .de{font-size:52px;line-height:1;animation:bob 2.4s ease-in-out infinite}
+.daily b{display:block;font-size:20px}
+.daily small{color:#d0ebff;font-size:15px}
+.daily.got{border-style:solid;border-color:#69db7c;background:#2f9e4433}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;padding-top:20px;padding-bottom:10px}
+.mode{background:var(--card);border-radius:24px;padding:18px;text-align:start;display:flex;flex-direction:column;gap:2px;box-shadow:0 6px 0 var(--line);border:3px solid transparent;transition:transform .15s;min-height:150px}
+.mode:hover{transform:translateY(-3px)}
+.mode .mi{font-size:46px;line-height:1;margin-bottom:6px}
+.mode b{font-size:24px;line-height:1.1}
+.mode .mtr{color:var(--or);font-weight:700}
+.mode small{color:var(--soft);font-size:15px;line-height:1.3}
+.m-quiz{border-color:var(--or)}
+.m-tug{background:linear-gradient(90deg,light-dark(#ffe8cc,#4a2a12) 50%,light-dark(#d0ebff,#13294a) 50%)}
+.m-class{border-color:var(--blue)}
+
+/* ---------- toasts ---------- */
+#toasts{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;display:grid;gap:8px;pointer-events:none;width:min(92vw,380px)}
+.toast{display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--or);border-radius:18px;padding:8px 14px;box-shadow:0 8px 24px #0003;animation:pop .4s;transition:opacity .4s,transform .4s}
+.toast.out{opacity:0;transform:translateY(-10px)}
+.toast .ti{font-size:34px}
+.toast b{display:block;font-size:17px;line-height:1.1}.toast small{color:var(--soft)}
+
+/* ---------- profiles ---------- */
+.plist{display:grid;gap:8px}
+.prow{display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:4px}
+.prow.on{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
+.prow .pick{flex:1;display:flex;align-items:center;gap:10px;padding:6px 8px;text-align:start;min-height:56px}
+.prow .av{font-size:38px;line-height:1}
+.prow b{display:block;font-size:20px;line-height:1.1}.prow small{color:var(--soft)}
+.newp{display:grid;gap:12px}
+.avs{display:flex;flex-wrap:wrap;gap:8px}
+.avs button{font-size:34px;width:58px;height:58px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
+.avs button.on{border-color:var(--or);background:light-dark(#ffe8cc,#4a2a12);transform:scale(1.08)}
+
+/* ---------- quiz extras ---------- */
+.key{position:absolute;top:6px;left:8px;font-size:12px;font-weight:800;opacity:.45}
+.opt,.home{position:relative}
+.goldtag{display:inline-block;background:linear-gradient(90deg,#ffd43b,#ffa94d);color:#5c3c00;font-weight:800;border-radius:999px;padding:2px 14px;margin:0 0 6px;animation:pop .5s}
+.stage.gold .big{filter:drop-shadow(0 0 18px #ffd43b)}
+.stage.wide{max-width:900px}
+.hello{font-size:28px;font-weight:800;margin:0;color:var(--blue)}
+
+/* ---------- results ---------- */
+.big-score{font-size:30px;font-weight:800;margin:4px 0 0}
+.xpwin{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 16px;margin:14px 0}
+.xpwin b{font-size:26px;color:var(--or)}
+.xpwin small{color:var(--soft)}
+.lvlup{background:linear-gradient(90deg,var(--or),var(--sun));color:#fff;border-radius:20px;padding:12px 16px;font-size:20px;margin:0 0 14px;animation:pop .6s}
+.goldw{border-color:#ffd43b}
+.bdg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+.bdg span{display:flex;flex-direction:column;align-items:center;font-weight:800;line-height:1.1;min-width:90px}
+.bdg i{font-style:normal;font-size:42px}
+.bdg small{color:var(--soft);font-weight:600}
+.box-btn{display:flex;align-items:center;gap:14px;margin:0 auto 16px;background:var(--blue);color:#fff;border-radius:22px;padding:12px 22px;font-size:46px;box-shadow:0 6px 0 #0e3f6e;animation:wig 2s ease-in-out infinite}
+.box-btn span{font-size:20px;font-weight:800;text-align:start;line-height:1.1}
+.box-btn small{display:block;font-size:15px;font-weight:600;color:#d0ebff}
+.boxopen{display:flex;flex-direction:column;align-items:center;margin:0 0 16px;animation:pop .5s}
+.boxopen span{font-size:80px;line-height:1.1}
+.boxopen b{font-size:24px}
+.boxopen small{color:var(--soft)}
+
+/* ---------- memory ---------- */
+.mgrid{display:grid;gap:10px;margin:14px auto 0;max-width:min(560px,62vh);grid-template-columns:repeat(4,minmax(0,1fr))}
+.mgrid.c3{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mc{aspect-ratio:3/4;perspective:700px;padding:0}
+.mc .in{position:relative;display:block;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.up .in{transform:rotateY(180deg)}
+.mc .fr,.mc .bk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 5px 0 var(--line)}
+.mc .fr{background:repeating-linear-gradient(45deg,var(--blue) 0 12px,#1c7ed6 12px 24px);color:#fff;font-size:40px;font-weight:800;border:4px solid var(--or)}
+.mc .bk{background:var(--card);transform:rotateY(180deg);padding:4px}
+.me-e{font-size:clamp(38px,10vw,62px);line-height:1}
+.me-t{font-size:clamp(16px,4.2vw,24px);font-weight:800;line-height:1.1;overflow-wrap:anywhere;text-align:center}
+.mc .bk small{color:var(--or);font-weight:700;font-size:13px}
+.mc.got .bk{background:var(--ok);color:#fff;box-shadow:0 5px 0 #1e6b2f}
+.mc.got .bk small{color:#fff}
+@media(max-width:420px){.mgrid{gap:6px}}
+
+/* ---------- animal rush ---------- */
+.rush{max-width:720px;margin:0 auto;padding:10px 16px 30px}
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}
+.hs{font-size:30px;color:var(--blue);min-width:3ch}
+.hc{background:var(--or);color:#fff;border-radius:999px;padding:0 12px;font-size:20px}
+.hh{font-size:22px;letter-spacing:2px}
+.ht{flex:1 1 120px;height:14px;border-radius:99px;background:light-dark(#ffe8cc,#23466e);overflow:hidden}
+.ht div{height:100%;background:var(--sky);border-radius:99px}
+.field{position:relative;height:min(48vh,400px);margin:10px 0;border-radius:24px;overflow:hidden;background:light-dark(linear-gradient(#a5d8ff,#e7f5ff 70%,#8ce99a 70%),linear-gradient(#0b1638,#1c3d6e 70%,#1f5a2a 70%))}
+.faller{position:absolute;left:50%;top:0;font-size:clamp(64px,14vw,96px);line-height:1;transform:translate(-50%,0);will-change:transform}
+.faller.w{font-size:clamp(30px,7vw,44px);font-weight:800;background:var(--card);color:var(--ink);border-radius:16px;padding:4px 16px;box-shadow:0 5px 0 var(--line)}
+.fmsg{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:26px;font-weight:800;opacity:0;transition:opacity .2s}
+.fmsg.show{opacity:1}.fmsg.good{color:#1e6b2f}.fmsg.bad{color:#c92a2a}
+.startbox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;background:light-dark(#ffffffd9,#0b1a2ed9)}
+.startbox .ic{font-size:64px;line-height:1}
+.startbox p{margin:2px 0}
+.homes.rh .home{min-height:120px}
+.home.ok{background:var(--ok);color:#fff}
+.home.no{background:var(--no);color:#fff}
+
+/* ---------- orange vs blue ---------- */
+.tugset .teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tugset label{display:grid;gap:4px;font-weight:800;border-radius:18px;padding:12px}
+.tugset .ta{background:light-dark(#ffe8cc,#4a2a12)}.tugset .tb{background:light-dark(#d0ebff,#13294a)}
+.ropebox{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:1100px;margin:0 auto}
+.rs{flex:none;font-weight:800;font-size:18px;max-width:28%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs b{display:inline-block;min-width:1.6em;text-align:center;border-radius:999px;color:#fff;padding:0 6px}
+.ra b{background:var(--or)}.rb b{background:var(--blue)}
+.track{position:relative;flex:1;height:46px}
+.zone{position:absolute;top:0;bottom:0;width:4%}
+.za{left:0;background:var(--or);border-radius:12px 0 0 12px}.zb{right:0;background:var(--blue);border-radius:0 12px 12px 0}
+.rope{position:absolute;left:0;right:0;top:50%;height:10px;margin-top:-5px;border-radius:99px;background:repeating-linear-gradient(110deg,#c08a4a 0 10px,#8d5524 10px 20px)}
+.track::after{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:3px;margin-left:-1px;background:var(--ink);opacity:.3}
+.knot{position:absolute;top:50%;font-size:34px;transform:translate(-50%,-50%);transition:left .6s cubic-bezier(.3,1.6,.5,1)}
+.tug{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:12px;max-width:1100px;margin:0 auto;padding:4px 12px 30px;align-items:start}
+.side{display:grid;gap:10px;border-radius:24px;padding:12px;transition:opacity .3s}
+.sa{background:light-dark(#ffe8cc,#4a2a12)}.sb{background:light-dark(#d0ebff,#13294a)}
+.side .tn{font-size:20px;text-align:center;overflow-wrap:anywhere}
+.side .opt{min-height:60px;font-size:clamp(17px,2.4vw,22px)}
+.side .oe{font-size:clamp(34px,5vw,48px)}
+.side.locked{opacity:.45}
+.side.won{box-shadow:0 0 0 4px var(--ok)}
+.qc{text-align:center}
+.big.sm{font-size:clamp(70px,12vw,110px)}
+@media(max-width:760px){.tug{grid-template-columns:repeat(2,minmax(0,1fr))}.qc{grid-column:1/-1;grid-row:1}}
+
+/* ---------- album ---------- */
+.albumw{max-width:1000px;margin:0 auto;padding:16px 16px 40px}
+.tabs{justify-content:center;margin-bottom:12px}
+.abar{height:16px;border-radius:99px;background:light-dark(#ffe8cc,#23466e);overflow:hidden}
+.abar div{height:100%;background:linear-gradient(90deg,var(--or),var(--sun));border-radius:99px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
+.acard{position:relative;aspect-ratio:3/4;border-radius:18px;background:var(--card);border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center;line-height:1.1}
+.acard .ae{font-size:46px;line-height:1.1}
+.acard b{font-size:17px;overflow-wrap:anywhere}
+.acard small{color:var(--soft);font-size:13px}
+.acard .cnt{position:absolute;top:6px;right:8px;font-style:normal;font-size:13px;font-weight:800;color:var(--or)}
+.acard.t-pet{border-color:#ffa94d}.acard.t-farm{border-color:#ff8787}.acard.t-wild{border-color:#69db7c}
+.acard.gold{border-color:#ffd43b;background:linear-gradient(160deg,light-dark(#fff9db,#4a3b00),var(--card));box-shadow:0 0 14px #ffd43b88}
+.acard.none{border-style:dashed}
+.acard.lock{opacity:.55;border-style:dashed}
+.sil{filter:brightness(0);opacity:.22}
+.blist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.badge{display:flex;align-items:center;gap:12px;background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:10px 14px;opacity:.6}
+.badge.got{opacity:1;border-style:solid;border-color:var(--or)}
+.badge i{font-style:normal;font-size:38px}
+.badge b{display:block;font-size:18px;line-height:1.1}.badge small{color:var(--soft)}
+.cardview{max-width:440px}
+.cardview .ae{font-size:110px;line-height:1.1}
+.cardview.gold{box-shadow:0 0 0 4px #ffd43b,0 0 30px #ffd43b88}
+.cv-d{font-size:19px;font-weight:700;margin:8px 0 2px}
+
+/* ---------- V2: animated animals ---------- */
+img.ani{display:inline-block;width:1.2em;height:1.2em;object-fit:contain;vertical-align:-.2em;user-select:none;-webkit-user-drag:none}
+.sil img.ani{filter:brightness(0)}
+.credit{display:block;margin-top:10px;font-size:13px;color:var(--soft)}
+.credit a{color:inherit}
+.vtag{display:inline-block;background:var(--or);color:#fff;border-radius:999px;padding:0 10px;font-size:16px;vertical-align:middle;margin-left:6px}
+
+/* sound credits in the album */
+.credits{margin-top:18px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-size:14px}
+.credits summary{font-weight:800;cursor:pointer;min-height:32px}
+.credits ul{margin:6px 0 0;padding-left:18px}
+.credits a{color:var(--blue)}
+
+/* ---------- shared platform additions ---------- */
+.back{position:relative;z-index:2;align-self:flex-start;color:light-dark(var(--blue),#fff);font-weight:700;text-decoration:none;margin-bottom:6px}
+.homes.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.homes.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home .hi{font-size:clamp(40px,9vw,64px);line-height:1.1;display:block}
+.home .hi svg{width:clamp(64px,16vw,96px);height:auto}
+@media(max-width:560px){.homes.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.svgq{max-width:360px;margin:6px auto 0}
+.svgq svg{width:100%;height:auto;display:block}
+.svgq.sm{max-width:220px}
+.svgq.tap [data-part]{cursor:pointer}
+.svgq.tap [data-part]:hover{filter:brightness(1.12)}
+.svgq .hl{fill:var(--or)!important;stroke:#c2410c;animation:blink 1.2s ease-in-out infinite}
+.svgq .hit-ok{fill:var(--ok)!important;stroke:#1e6b2f}
+.svgq .hit-no{fill:var(--no)!important}
+.svgq .hitbox{fill:transparent;stroke:none}
+.svgq .hitbox.hit-ok{fill:#2f9e4466!important}.svgq .hitbox.hit-no{fill:#e0313166!important}
+@keyframes blink{50%{opacity:.55}}
+.scene{position:relative;width:220px;height:170px;margin:8px auto 0}
+.scene span{position:absolute;line-height:1;font-size:72px}
+.scene .sb{left:50%;top:44%;transform:translateX(-50%);font-size:96px;z-index:1}
+.slots.words{display:block;margin:12px 0}
+.sentence{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:var(--card);border:3px dashed var(--or);border-radius:18px;padding:10px}
+.sentence .hint{color:var(--soft);font-size:15px}
+.slots.words.ok .sentence{border-color:var(--ok);background:light-dark(#d3f9d8,#1e4a2a)}
+.slots.words.no .sentence{border-color:var(--no);animation:shake .4s}
+.tiles.words{gap:8px}
+.wtile{background:var(--sun);color:#102a43;border-radius:14px;padding:8px 14px;font-size:clamp(18px,3.6vw,24px);font-weight:800;box-shadow:0 4px 0 #e8590c;min-height:48px}
+.wtile.f{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.wtile:disabled{opacity:.25;box-shadow:none}
+.tipbox{display:none;max-width:620px;margin:12px auto 0;background:light-dark(#fff9db,#3b3210);border:2px solid #ffd43b;border-radius:16px;padding:10px 14px;text-align:start}
+.tipbox.show{display:block;animation:pop .35s}
+.tipbox b{display:block;font-size:17px}.tipbox small{color:var(--soft);font-size:15px}
+.rule{font-size:20px;font-weight:700;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin:10px auto 2px!important;max-width:560px}
+.pgroup{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;margin-bottom:12px}
+.pgroup summary{font-weight:800;font-size:20px;cursor:pointer;min-height:36px}
+.pgroup summary small{color:var(--soft)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:10px}
+.pcard{display:flex;flex-direction:column;align-items:center;background:light-dark(#fff4e6,#0b1a2e);border:2px solid var(--line);border-radius:16px;padding:10px 6px;line-height:1.15}
+.pcard.on{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
+.pcard .av{font-size:40px}.pcard b{font-size:17px;overflow-wrap:anywhere}.pcard small{color:var(--soft)}
+.learnw{max-width:760px;margin:0 auto;padding:16px 16px 40px;text-align:center}
+.lcard{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:4px solid var(--or);border-radius:28px;padding:20px;margin:14px auto;max-width:460px;cursor:pointer;animation:pop .35s}
+.lpic{font-size:clamp(110px,26vw,170px);line-height:1.1}
+.len{font-size:clamp(38px,8vw,56px);line-height:1.1}
+.ltr{font-size:22px;color:var(--soft)}
+.lcat{font-size:16px;background:light-dark(#d0ebff,#13294a);border-radius:999px;padding:2px 12px;margin-top:6px}
+.lnav{display:flex;align-items:center;justify-content:center;gap:16px;font-weight:800}
+.lnav .go{padding:8px 22px}
+.lstrip{display:flex;gap:6px;overflow-x:auto;padding:12px 2px;margin-top:10px}
+.lstrip button{flex:none;font-size:30px;width:52px;height:52px;border-radius:12px;background:var(--card);border:2px solid var(--line)}
+.lstrip button.on{border-color:var(--or);background:light-dark(#ffe8cc,#4a2a12)}
+.lstrip img.ani{width:1em;height:1em}
+.credit{display:block;margin-top:10px;font-size:13px;color:var(--soft)}
+.credit a{color:inherit}
+
+/* the herd on the home screen hills */
+.hero.small .hills{height:118px}
+.hero.small .hills::before{height:96px}.hero.small .hills::after{height:74px}
+.hills .herd{inset:auto 0 22px;font-size:clamp(38px,8vw,64px);gap:clamp(10px,5vw,64px)}
+.herd img{width:1em;height:1em;display:block}
+@media(max-width:480px){.herd .wide{display:none}}
+</style>
+<style>
+/* Teacher area: calm, dense, readable. Uses the institute's blue and orange from core/css/theme.css */
+.tbar{background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;position:sticky;top:0;z-index:5}
+.tbar b{display:block;font-size:20px;line-height:1.1}.tbar span{font-size:14px;color:#d0ebff}
+.tbar nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tbar nav button{background:#ffffff22;color:#fff;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:700}
+.tbar nav button.on{background:var(--or)}
+.tpanel{max-width:1100px;margin:0 auto;padding:16px 16px 50px}
+.tpanel.narrow{max-width:520px}
+.tpanel h2{font-size:22px;margin:24px 0 10px}
+.tpanel h3{font-size:18px;margin:14px 0 6px}
+.center{text-align:center}
+.tform{display:grid;gap:10px;align-items:end}
+.tform.row{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.tform label{display:grid;gap:4px;font-weight:700}
+.tform input,.tform select,.tform textarea{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--card);color:var(--ink)}
+.trow{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}.grow{flex:1 1 320px}
+.tlist,.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.tcard,.ccard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:start;display:flex;flex-direction:column;gap:4px;font-size:18px}
+.tcard.on{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
+.ccard b{font-size:20px}.ccard small{color:var(--soft)}
+.needs{font-size:14px;color:#c2410c}.needs.ok{color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpis div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}
+.kpis b{display:block;font-size:30px;line-height:1.1;color:var(--blue)}.kpis span{color:var(--soft);font-size:14px}
+.act{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:120px;align-items:end;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px}
+.act div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.act i{display:block;background:var(--sky);border-radius:6px 6px 0 0;min-height:2px}
+.act small{font-size:12px;color:var(--soft)}
+.pbar{display:inline-block;width:110px;height:10px;border-radius:99px;background:light-dark(#e9ecef,#23466e);overflow:hidden;vertical-align:middle;margin:0 6px}
+.pbar i{display:block;height:100%;border-radius:99px}
+.na{color:var(--soft)}
+.needlist{display:grid;gap:10px}
+.need{display:flex;gap:12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--or);border-radius:14px;padding:10px 14px}
+.need .gi{font-size:28px}.need p{margin:4px 0 0}.need small{display:block;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.scroll{overflow-x:auto}
+.heat{border-collapse:collapse;font-size:14px;min-width:100%}
+.heat th,.heat td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.heat thead th{vertical-align:bottom;height:120px;background:var(--card)}
+.heat thead th span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-weight:700}
+.heat tbody th{text-align:start;background:var(--card);position:sticky;left:0}
+.heat tbody th button{font-weight:700;color:var(--blue)}
+.heat td{color:#fff;font-weight:800;min-width:42px}
+.slist{display:grid;gap:6px}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.srow small{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px}
+.skills{display:grid;gap:6px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--card);border-radius:10px;padding:6px 10px}
+.sk small{color:var(--soft);min-width:44px;text-align:end}
+.missed{columns:2 260px;padding-left:18px}.missed small{color:var(--soft)}
+.del.danger{color:var(--no);border-color:var(--no)}
+.filebtn{cursor:pointer}
+</style>
+</head>
+<body>
+<main id="app"><header class="tbar"><div><b>Teacher area · Öğretmen alanı</b><span>loading…</span></div></header></main>
+<div id="toasts" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px">Please turn on JavaScript.</p></noscript>
+<script>
+(() => {
+  // core/js/school.js
+  var K = "dd-school";
+  var SK = "dd-settings";
+  var CK = "dd-class-session";
+  function read(key, fallback) {
+    try {
+      const v = JSON.parse(localStorage.getItem(key));
+      return v ?? fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function write(key, value) {
+    try {
+      value == null ? localStorage.removeItem(key) : localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  var uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  function today(d = /* @__PURE__ */ new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  var AVATARS = ["\u{1F981}", "\u{1F42F}", "\u{1F43C}", "\u{1F98A}", "\u{1F438}", "\u{1F435}", "\u{1F428}", "\u{1F427}", "\u{1F989}", "\u{1F42C}", "\u{1F419}", "\u{1F984}", "\u{1F422}", "\u{1F41D}", "\u{1F98B}", "\u{1F41E}"];
+  var randomAvatar = () => AVATARS[Math.random() * AVATARS.length | 0];
+  function blank(name, av, grade, classId) {
+    return {
+      id: uid(),
+      name,
+      av: av || randomAvatar(),
+      grade: String(grade || "2"),
+      classId: classId || null,
+      glevel: null,
+      // grammar level, set by the placement test or the teacher
+      gpass: {},
+      // grammar levels passed: level -> best score %
+      xp: 0,
+      games: 0,
+      cards: {},
+      // game -> item key -> {n, f, gold}
+      badges: {},
+      // badge id -> date
+      best: {},
+      // best scores
+      days: [],
+      // dates played
+      daily: {}
+      // game -> date the item of the day was found
+    };
+  }
+  var D = read(K, null);
+  if (!D || !Array.isArray(D.students)) D = { v: 1, teachers: [], classes: [], students: [], log: [], cur: null };
+  (function migrate() {
+    const old = read("dd-asq-profiles", null);
+    if (!old || !Array.isArray(old.list) || D.migrated) return;
+    for (const p of old.list) {
+      if (p.guest) continue;
+      const s = blank(p.name, p.av, p.grade, null);
+      Object.assign(s, { xp: p.xp || 0, games: p.games || 0, badges: p.badges || {}, best: p.best || {}, days: p.days || [] });
+      s.cards.animals = p.cards || {};
+      if (p.daily) s.daily.animals = p.daily;
+      D.students.push(s);
+    }
+    D.migrated = true;
+  })();
+  var timer = null;
+  function save(now = false) {
+    clearTimeout(timer);
+    if (now) return write(K, D);
+    timer = setTimeout(() => write(K, D), 300);
+    return true;
+  }
+  try {
+    window.addEventListener("pagehide", () => save(true));
+  } catch (e) {
+  }
+  try {
+    window.addEventListener("storage", (e) => {
+      if (e.key === K) {
+        const n = read(K, null);
+        if (n && Array.isArray(n.students)) D = n;
+      }
+    });
+  } catch (e) {
+  }
+  var data = () => D;
+  function students() {
+    return D.students;
+  }
+  function student(id) {
+    return D.students.find((s) => s.id === id) || null;
+  }
+  function addStudent(name, { av, grade, classId, select = false } = {}) {
+    const s = blank(name, av, grade, classId);
+    D.students.push(s);
+    if (select) D.cur = s.id;
+    save();
+    return s;
+  }
+  function updateStudent(id, fields) {
+    const s = student(id);
+    if (s) {
+      Object.assign(s, fields);
+      save();
+    }
+    return s;
+  }
+  function removeStudent(id) {
+    const s = student(id);
+    if (!s || s.guest) return;
+    D.students = D.students.filter((x2) => x2.id !== id);
+    D.log = D.log.filter((e) => e.sid !== id);
+    if (D.cur === id) D.cur = null;
+    save();
+  }
+  function classes() {
+    return D.classes;
+  }
+  function klass(id) {
+    return D.classes.find((c) => c.id === id) || null;
+  }
+  function addClass(name, grade) {
+    const c = { id: uid(), name, grade: String(grade) };
+    D.classes.push(c);
+    save();
+    return c;
+  }
+  function updateClass(id, fields) {
+    const c = klass(id);
+    if (!c) return;
+    Object.assign(c, fields);
+    if (fields.grade) D.students.filter((s) => s.classId === id).forEach((s) => {
+      s.grade = String(fields.grade);
+    });
+    save();
+  }
+  function removeClass(id, withStudents = false) {
+    for (const s of D.students.filter((x2) => x2.classId === id)) {
+      if (withStudents) removeStudent(s.id);
+      else s.classId = null;
+    }
+    D.classes = D.classes.filter((c) => c.id !== id);
+    save();
+  }
+  var classStudents = (id) => D.students.filter((s) => s.classId === id).sort((a, b) => a.name.localeCompare(b.name));
+  function teachers() {
+    return D.teachers;
+  }
+  function addTeacher(name, pinHash) {
+    const t = { id: uid(), name, pin: pinHash };
+    D.teachers.push(t);
+    save(true);
+    return t;
+  }
+  function removeTeacher(id) {
+    D.teachers = D.teachers.filter((t) => t.id !== id);
+    save(true);
+  }
+  function clearLog(sid) {
+    D.log = sid ? D.log.filter((e) => e.sid !== sid) : [];
+    save(true);
+  }
+  var settings = read(SK, { mute: false });
+  var SESS = read(CK, {});
+  function exportAll() {
+    return JSON.stringify(D);
+  }
+  function importAll(json) {
+    const n = JSON.parse(json);
+    if (!n || !Array.isArray(n.students) || !Array.isArray(n.log)) throw new Error("not a DIL & DENKLEM backup");
+    D = n;
+    save(true);
+  }
+
+  // core/js/ui.js
+  var esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  function toast(title, sub = "", ic = "\u2B50") {
+    const box = document.getElementById("toasts");
+    if (!box) return;
+    const t = document.createElement("div");
+    t.className = "toast";
+    t.innerHTML = `<span class="ti"></span><span><b></b><small></small></span>`;
+    t.querySelector(".ti").textContent = ic;
+    t.querySelector("b").textContent = title;
+    t.querySelector("small").textContent = sub;
+    box.appendChild(t);
+    setTimeout(() => t.classList.add("out"), 2800);
+    setTimeout(() => t.remove(), 3300);
+  }
+  function confirmBox(title, sub, yes, onYes) {
+    const m = document.createElement("div");
+    m.className = "modal";
+    m.innerHTML = `<div role="dialog" aria-modal="true"><h3></h3><p class="tr"></p><div class="btns"><button class="go" data-a="yes"></button><button class="go alt" data-a="no">Cancel</button></div></div>`;
+    m.querySelector("h3").textContent = title;
+    m.querySelector("p").textContent = sub;
+    m.querySelector("[data-a=yes]").textContent = yes;
+    m.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-a]")?.dataset.a;
+      if (a === "no" || e.target === m) m.remove();
+      if (a === "yes") {
+        m.remove();
+        onYes();
+      }
+    });
+    document.body.appendChild(m);
+    m.querySelector("[data-a=yes]").focus();
+  }
+
+  // core/js/rewards.js
+  var LEVELS = [
+    ["Explorer", "Ka\u015Fif"],
+    ["Ranger", "Korucu"],
+    ["Tracker", "\u0130z s\xFCr\xFCc\xFC"],
+    ["Scout", "G\xF6zc\xFC"],
+    ["Guide", "Rehber"],
+    ["Expert", "Uzman"],
+    ["Master", "Usta"],
+    ["Legend", "Efsane"]
+  ];
+  var need = (l) => 50 * l * (l - 1);
+  function levelOf(xp) {
+    let l = 1;
+    while (xp >= need(l + 1)) l++;
+    return l;
+  }
+  function levelInfo(xp) {
+    const l = levelOf(xp), a = need(l), b = need(l + 1);
+    return { l, title: LEVELS[Math.min(l - 1, LEVELS.length - 1)], pct: (xp - a) / (b - a), next: b };
+  }
+
+  // grammar/js/topics.js
+  var cap = (s) => s[0].toUpperCase() + s.slice(1);
+  var x = (A, B, f) => A.flatMap((a) => B.map((b) => f(a, b)));
+  var BE_S = [["I", "am"], ["You", "are"], ["He", "is"], ["She", "is"], ["It", "is"], ["We", "are"], ["They", "are"], ["My mum", "is"], ["My friends", "are"], ["The cat", "is"], ["The children", "are"], ["Ali", "is"], ["Elif and Can", "are"]];
+  var BE_C = ["happy", "at school", "in the garden", "hungry", "tired", "at home", "in the park", "very tall"];
+  var AN = ["apple", "egg", "orange", "umbrella", "elephant", "ice cream", "owl", "ant", "eraser", "octopus", "onion"];
+  var A_ = ["cat", "dog", "ball", "book", "pen", "banana", "bike", "car", "house", "teacher", "horse", "tree", "ruler"];
+  var PLURALS = [["cat", "cats"], ["dog", "dogs"], ["book", "books"], ["box", "boxes"], ["bus", "buses"], ["watch", "watches"], ["baby", "babies"], ["city", "cities"], ["child", "children"], ["man", "men"], ["woman", "women"], ["mouse", "mice"], ["foot", "feet"], ["tooth", "teeth"], ["sheep", "sheep"], ["fish", "fish"], ["toy", "toys"], ["key", "keys"], ["dress", "dresses"], ["leaf", "leaves"], ["knife", "knives"], ["tomato", "tomatoes"]];
+  var TT = [["book", "books"], ["pencil", "pencils"], ["bag", "bags"], ["shoe", "shoes"], ["flower", "flowers"], ["bird", "birds"], ["ball", "balls"]];
+  var PRON = [["Ali", "He", "is"], ["Elif", "She", "is"], ["The cat", "It", "is"], ["My parents", "They", "are"], ["Ay\u015Fe and I", "We", "are"], ["The dog", "It", "is"], ["My sister", "She", "is"], ["Mr Demir", "He", "is"], ["The birds", "They", "are"], ["My grandpa", "He", "is"]];
+  var HAVE_S = [["I", "have"], ["You", "have"], ["He", "has"], ["She", "has"], ["We", "have"], ["They", "have"], ["My brother", "has"], ["The dog", "has"], ["My friends", "have"], ["Elif", "has"]];
+  var HAVE_O = ["a bike", "two cats", "a big house", "blue eyes", "a new bag", "long hair"];
+  var THERE_1 = ["a cat", "a book", "a tree", "a ball", "an apple", "a dog"];
+  var THERE_N = ["two cats", "three books", "some apples", "many trees", "five birds", "two balls"];
+  var PLACES = ["in the garden", "on the table", "in the box", "in the classroom", "in the park"];
+  var SCENE_A = [["cat", "\u{1F408}"], ["dog", "\u{1F415}"], ["ball", "\u26BD"], ["teddy bear", "\u{1F9F8}"], ["bird", "\u{1F426}"], ["book", "\u{1F4D5}"]];
+  var SCENE_B = [["box", "\u{1F4E6}", ["in", "on", "under", "next to", "behind"]], ["car", "\u{1F697}", ["in", "on", "under", "next to", "behind"]], ["chair", "\u{1FA91}", ["on", "under", "next to", "behind"]], ["tree", "\u{1F333}", ["in", "under", "next to", "behind"]]];
+  var CAN = [["A fish", "swim", 1], ["A fish", "fly", 0], ["A bird", "fly", 1], ["A dog", "read", 0], ["A cat", "climb trees", 1], ["An elephant", "fly", 0], ["A frog", "jump", 1], ["A snake", "walk", 0], ["A horse", "run fast", 1], ["A baby", "drive a car", 0], ["A penguin", "swim", 1], ["A penguin", "fly", 0], ["A monkey", "climb trees", 1], ["A cow", "talk", 0], ["A parrot", "talk", 1], ["A kangaroo", "jump", 1]];
+  var V3 = [["play", "plays", "football after school"], ["watch", "watches", "TV in the evening"], ["go", "goes", "to school by bus"], ["do", "does", "homework every day"], ["study", "studies", "English on Mondays"], ["have", "has", "breakfast at seven"], ["read", "reads", "a book every night"], ["eat", "eats", "an apple every day"], ["drink", "drinks", "milk in the morning"], ["wash", "washes", "the dishes on Sundays"], ["swim", "swims", "in the sea in summer"], ["catch", "catches", "the bus at eight"], ["fly", "flies", "a kite in the park"], ["tidy", "tidies", "the room on Saturdays"]];
+  var S3 = ["He", "She", "My brother", "Elif", "Our teacher", "The boy"];
+  var SP = ["I", "You", "We", "They", "My friends"];
+  var DO_S = [["you", "Do"], ["he", "Does"], ["she", "Does"], ["they", "Do"], ["your mum", "Does"], ["we", "Do"], ["Ali", "Does"]];
+  var DONT_S = [["I", "don't"], ["He", "doesn't"], ["She", "doesn't"], ["We", "don't"], ["They", "don't"], ["My cat", "doesn't"], ["My parents", "don't"]];
+  var LIKES = ["pizza", "milk", "cats", "football", "music", "carrots", "homework"];
+  var FREQ = [["I", "always", "eat breakfast"], ["She", "never", "drinks coffee"], ["We", "usually", "walk to school"], ["They", "often", "play football"], ["He", "always", "does his homework"], ["My dad", "usually", "drives to work"], ["Elif", "never", "eats meat"], ["We", "often", "watch films"], ["I", "never", "go to bed late"], ["My sister", "often", "reads comics"]];
+  var QW = [["___ is your name? \u2013 My name is Can.", "What"], ["___ do you live? \u2013 In Ankara.", "Where"], ["___ is your birthday? \u2013 In May.", "When"], ["___ is that girl? \u2013 She is my sister.", "Who"], ["___ old are you? \u2013 I am nine.", "How"], ["___ apples are there? \u2013 Five.", "How many"], ["___ are you sad? \u2013 Because I lost my bag.", "Why"], ["___ colour is your bag? \u2013 Blue.", "What"], ["___ is my pen? \u2013 On the table.", "Where"], ["___ is your teacher? \u2013 Mrs Kaya.", "Who"], ["___ are you? \u2013 I am fine, thank you.", "How"], ["___ brothers have you got? \u2013 Two.", "How many"], ["___ does the film start? \u2013 At six.", "When"], ["___ is your favourite animal? \u2013 The lion.", "What"], ["___ is the cat? \u2013 Under the bed.", "Where"], ["___ do you like apples? \u2013 Because they are sweet.", "Why"]];
+  var ING = [["swim", "swimming", "swiming"], ["run", "running", "runing"], ["dance", "dancing", "danceing"], ["read", "reading", "readding"], ["ride", "riding", "rideing"], ["play", "playing", "plaing"], ["draw", "drawing", "drawwing"], ["sing", "singing", "singging"], ["cook", "cooking", "cookking"], ["write", "writing", "writeing"], ["skate", "skating", "skateing"], ["shop", "shopping", "shoping"]];
+  var LIKE_S = ["I like", "We love", "She likes", "They enjoy", "My brother hates", "Do you like"];
+  var PC_S = [["The baby", "is"], ["I", "am"], ["My friends", "are"], ["She", "is"], ["We", "are"], ["The dogs", "are"], ["Dad", "is"], ["They", "are"], ["He", "is"]];
+  var PC_V = [["sleep", "sleeping", "sleeps"], ["run", "running", "runs"], ["swim", "swimming", "swims"], ["eat", "eating", "eats"], ["dance", "dancing", "dances"], ["cry", "crying", "cries"], ["write", "writing", "writes"], ["play", "playing", "plays"], ["sit", "sitting", "sits"], ["sing", "singing", "sings"]];
+  var SC = [["walk", "walks", "walking", "to school"], ["play", "plays", "playing", "tennis"], ["read", "reads", "reading", "a comic"], ["cook", "cooks", "cooking", "dinner"], ["watch", "watches", "watching", "cartoons"], ["ride", "rides", "riding", "a bike"]];
+  var SC_T1 = ["Every day", "On Sundays", "Usually"];
+  var SC_T2 = ["Look!", "Right now", "At the moment"];
+  var OBJ = [["This is my brother. I play with ___.", "him", "he"], ["This is my sister. I help ___.", "her", "she"], ["These are my friends. I like ___.", "them", "they"], ["Where is my bag? I can't find ___.", "it", "its"], ["We are hungry. Can you help ___?", "us", "we"], ["I am here! Can you see ___?", "me", "I"], ["Mr Demir is our teacher. We like ___ very much.", "him", "his"], ["The kittens are hungry. Give ___ some milk.", "them", "their"], ["This cake is delicious. I love ___.", "it", "its"], ["Elif is my best friend. I call ___ every day.", "her", "she"]];
+  var SOME = [["There is ___ milk in the fridge.", "some"], ["Are there ___ apples?", "any"], ["I haven't got ___ money.", "any"], ["Can I have ___ water, please?", "some"], ["There aren't ___ cars in the street.", "any"], ["We have got ___ bread.", "some"], ["Is there ___ juice?", "any"], ["She has got ___ friends in London.", "some"], ["They don't have ___ homework today.", "any"], ["I want ___ biscuits.", "some"], ["Have you got ___ pets?", "any"], ["There are ___ books on the desk.", "some"]];
+  var MUCH = [["How ___ apples do you want?", "many"], ["How ___ milk is there?", "much"], ["How ___ students are in your class?", "many"], ["How ___ water do you drink?", "much"], ["How ___ money have you got?", "much"], ["How ___ brothers have you got?", "many"], ["There isn't ___ time.", "much"], ["There aren't ___ chairs.", "many"], ["How ___ sugar do you want?", "much"], ["I don't eat ___ sweets.", "many"], ["We don't have ___ bread.", "much"], ["How ___ books do you read?", "many"]];
+  var WAS_S = [["I", "was"], ["You", "were"], ["He", "was"], ["She", "was"], ["It", "was"], ["We", "were"], ["They", "were"], ["My friends", "were"], ["The film", "was"], ["The children", "were"]];
+  var WAS_C = ["at home yesterday", "tired last night", "at the zoo last Sunday", "happy yesterday", "in Istanbul last summer", "late for school yesterday"];
+  var REG = [["play", "played", "plaied", "football in the park"], ["watch", "watched", "watchd", "a film"], ["visit", "visited", "visitted", "my grandma"], ["clean", "cleaned", "cleanned", "my room"], ["cook", "cooked", "cookd", "pasta"], ["walk", "walked", "walkd", "to school"], ["stop", "stopped", "stoped", "at the shop"], ["study", "studied", "studyed", "for the test"], ["carry", "carried", "carryed", "the bags"], ["like", "liked", "likeed", "the cake"], ["dance", "danced", "danceed", "at the party"], ["help", "helped", "helpped", "my dad"], ["open", "opened", "openned", "the window"], ["jump", "jumped", "jumpd", "into the pool"]];
+  var PAST_S = ["I", "We", "She", "They", "My dad"];
+  var IRR = [["go", "went", "goed", "to the park"], ["eat", "ate", "eated", "pizza"], ["see", "saw", "seed", "a rainbow"], ["have", "had", "haved", "a party"], ["buy", "bought", "buyed", "new shoes"], ["swim", "swam", "swimmed", "in the sea"], ["drink", "drank", "drinked", "orange juice"], ["run", "ran", "runned", "to school"], ["write", "wrote", "writed", "a letter"], ["come", "came", "comed", "home late"], ["take", "took", "taked", "a lot of photos"], ["make", "made", "maked", "a cake"], ["sleep", "slept", "sleeped", "for ten hours"], ["sing", "sang", "singed", "a song"], ["fly", "flew", "flyed", "to London"], ["find", "found", "finded", "a coin"], ["get", "got", "getted", "a present"], ["wear", "wore", "weared", "a hat"], ["break", "broke", "breaked", "a glass"], ["ride", "rode", "rided", "a horse"], ["tell", "told", "telled", "a story"], ["give", "gave", "gived", "my friend a present"]];
+  var DID = [["___ you see the film last night?", "Did", "Do", "Were"], ["___ she go to school yesterday?", "Did", "Does", "Was"], ["___ they play football last Sunday?", "Did", "Do", "Were"], ["___ your dad cook dinner yesterday?", "Did", "Does", "Was"], ["She didn't ___ breakfast this morning.", "eat", "ate", "eats"], ["We didn't ___ to the party.", "go", "went", "goes"], ["Did you ___ your homework?", "do", "did", "does"], ["I didn't ___ the answer.", "know", "knew", "knows"], ["Did they ___ the bus?", "catch", "caught", "catches"], ["He didn't ___ his bike.", "ride", "rode", "rides"]];
+  var COMP = [["An elephant is ___ than a mouse.", "big", "bigger", "more big", "biggest"], ["A giraffe is ___ than a horse.", "tall", "taller", "more tall", "tallest"], ["A cheetah is ___ than a cow.", "fast", "faster", "more fast", "fastest"], ["Summer is ___ than winter.", "hot", "hotter", "hoter", "more hot"], ["A car is ___ than a bike.", "expensive", "more expensive", "expensiver", "most expensive"], ["This book is ___ than that film.", "interesting", "more interesting", "interestinger", "most interesting"], ["A lion is ___ than a cat.", "dangerous", "more dangerous", "dangerouser", "most dangerous"], ["My grandpa is ___ than my dad.", "old", "older", "more old", "oldest"], ["Fruit is ___ for you than sweets.", "good", "better", "gooder", "best"], ["Today is ___ than yesterday. It is raining!", "bad", "worse", "badder", "worst"], ["A river is ___ than a street.", "long", "longer", "more long", "longest"], ["Winter is ___ than spring.", "cold", "colder", "more cold", "coldest"], ["Maths is ___ than science for me.", "easy", "easier", "easyer", "more easy"], ["An elephant is ___ than a dog.", "heavy", "heavier", "heavyer", "more heavy"], ["This joke is ___ than that one.", "funny", "funnier", "funnyer", "more funny"], ["A mouse is ___ than a cat.", "small", "smaller", "more small", "smallest"]];
+  var SUP = [["The cheetah is the ___ animal.", "fast", "fastest", "most fast", "faster"], ["Mount Everest is the ___ mountain in the world.", "high", "highest", "most high", "higher"], ["The blue whale is the ___ animal in the world.", "big", "biggest", "bigest", "most big"], ["This is the ___ day of my life!", "good", "best", "goodest", "better"], ["Ali is the ___ boy in our class.", "tall", "tallest", "most tall", "taller"], ["That was the ___ film ever!", "bad", "worst", "baddest", "worse"], ["January is the ___ month of the year.", "cold", "coldest", "most cold", "colder"], ["This is the ___ car in the shop.", "expensive", "most expensive", "expensivest", "more expensive"], ["Elif is the ___ girl in our class.", "funny", "funniest", "funnyest", "most funny"], ["This is the ___ book in the library.", "interesting", "most interesting", "interestingest", "more interesting"], ["The Nile is the ___ river in Africa.", "long", "longest", "most long", "longer"], ["Saturday is the ___ day of the week!", "happy", "happiest", "happyest", "most happy"]];
+  var GOING_S = [["I", "am"], ["We", "are"], ["She", "is"], ["They", "are"], ["My dad", "is"], ["He", "is"]];
+  var GOING_C = ["play football tomorrow", "watch a film tonight", "go to the beach next week", "have a party on Saturday", "buy a new bike", "learn to swim this summer"];
+  var MUST = [["You ___ wear a seatbelt in the car.", "must"], ["You ___ run in the classroom.", "mustn't"], ["You ___ do your homework.", "must"], ["You ___ eat in the library.", "mustn't"], ["You ___ be quiet in the library.", "must"], ["You ___ touch the paintings in the museum.", "mustn't"], ["Students ___ listen to the teacher.", "must"], ["You ___ play with fire.", "mustn't"], ["You ___ stop at a red light.", "must"], ["You ___ swim here. It's dangerous.", "mustn't"], ["You ___ brush your teeth every day.", "must"], ["You ___ feed the animals at the zoo.", "mustn't"]];
+  var WILL = [["I think it ___ sunny tomorrow.", "will be", "is", "was"], ["In the future, robots ___ our homework.", "will do", "do", "did"], ["Don't worry, I ___ you.", "will help", "help", "helped"], ["I promise I ___ you tonight.", "will call", "call", "called"], ["People ___ on Mars one day.", "will live", "live", "lived"], ["Wait! I ___ the door for you.", "will open", "open", "opened"], ["She ___ twelve next year.", "will be", "is", "was"], ["Don't worry. We ___ late.", "won't be", "don't be", "weren't"], ["I think Turkey ___ the match.", "will win", "wins", "won"], ["It is cold. I ___ my coat.", "will wear", "wear", "wore"]];
+  var PP = [["Have you ever ___ to Ankara?", "been", "was", "went"], ["I have ___ this film three times.", "seen", "saw", "see"], ["She has never ___ sushi.", "eaten", "ate", "eat"], ["We have just ___ our homework.", "finished", "finish", "finishing"], ["Have you ___ your homework yet?", "done", "did", "do"], ["He has ___ his keys.", "lost", "lose", "losed"], ["They have ___ to the cinema.", "gone", "went", "go"], ["Oh no! I have ___ my arm!", "broken", "broke", "breaked"], ["Have you ever ___ a camel?", "ridden", "rode", "ride"], ["My mum has ___ a cake.", "made", "make", "maked"], ["We have ___ here for five years.", "lived", "live", "living"], ["Has she ___ the letter?", "written", "wrote", "write"], ["She ___ visited London twice.", "has", "have", "is"], ["I ___ never seen snow.", "have", "has", "am"]];
+  var SHOULD = [["You have a cold. You ___ stay in bed.", "should"], ["You ___ eat so many sweets.", "shouldn't"], ["It is late. You ___ go to sleep.", "should"], ["You ___ watch TV all day.", "shouldn't"], ["You are tired. You ___ have a rest.", "should"], ["You ___ play computer games before your homework.", "shouldn't"], ["It is cold. You ___ wear a coat.", "should"], ["You ___ drink more water.", "should"], ["You ___ shout in a hospital.", "shouldn't"], ["You ___ be kind to animals.", "should"]];
+  var POSS = [["This is the ___ ball. (the dog)", "dog's", "dogs", "dogs'"], ["That is my ___ car. (my dad)", "dad's", "dads", "dad"], ["These are the ___ toys. (the children)", "children's", "childrens'", "childs"], ["This is ___ bag. (Elif)", "Elif's", "Elifs", "Elif"], ["Where is the ___ room? (the teacher)", "teacher's", "teachers", "teacher"], ["The ___ names are Tom and Ben. (the boys)", "boys'", "boy's", "boys"], ["Is this your ___ bike? (your brother)", "brother's", "brothers", "brother"], ["The ___ tail is long. (the cat)", "cat's", "cats", "cat"], ["___ book is this? \u2013 It's Ali's.", "Whose", "Who", "Who's"], ["___ shoes are these? \u2013 They're mine.", "Whose", "Who", "Who's"]];
+  var PCONT = [["I ___ TV when the phone rang.", "was watching", "watched", "am watching"], ["They ___ football when it started to rain.", "were playing", "played", "are playing"], ["She ___ a book at eight o'clock last night.", "was reading", "read", "is reading"], ["We ___ home when we saw a fox.", "were walking", "walked", "are walking"], ["The baby ___ when the dog barked.", "was sleeping", "slept", "sleeps"], ["It ___ when we woke up.", "was snowing", "snowed", "is snowing"], ["The children ___ when the teacher came in.", "were singing", "sang", "are singing"], ["He fell while he ___ his bike.", "was riding", "rode", "is riding"], ["When I arrived, they ___ dinner.", "were having", "had", "have"], ["I cut my finger while I ___ dinner.", "was cooking", "cooked", "cook"]];
+  var COND = [["If it rains, we ___ at home.", "will stay", "stay", "stayed"], ["If you study, you ___ the test.", "will pass", "pass", "passed"], ["If I ___ Ali, I will tell him.", "see", "will see", "saw"], ["If she is hungry, she ___ a sandwich.", "will eat", "eats", "ate"], ["We will go to the beach if it ___ sunny.", "is", "will be", "was"], ["If you don't hurry, you ___ the bus.", "will miss", "miss", "missed"], ["If we ___ time, we will visit the museum.", "have", "will have", "had"], ["If it snows, we ___ a snowman.", "will make", "make", "made"], ["You will feel better if you ___ early.", "sleep", "will sleep", "slept"], ["If my mum ___ yes, I will come to the party.", "says", "will say", "said"]];
+  var REL = [["This is the girl ___ won the race.", "who", "which", "where"], ["This is the book ___ I told you about.", "which", "who", "where"], ["That is the house ___ I was born.", "where", "which", "who"], ["A doctor is a person ___ helps sick people.", "who", "which", "where"], ["The cake ___ you made was delicious.", "which", "who", "where"], ["This is the park ___ we play football.", "where", "who", "which"], ["I have a friend ___ lives in Germany.", "who", "which", "where"], ["The phone ___ I bought is new.", "which", "who", "where"], ["A library is a place ___ you can read books.", "where", "who", "which"], ["The man ___ is talking is my uncle.", "who", "which", "where"]];
+  var PASS = [["English ___ spoken in many countries.", "is", "are", "speaks"], ["The window ___ yesterday.", "was broken", "is broken", "broke it"], ["These cars ___ made in Turkey.", "are", "is", "make"], ["The Mona Lisa ___ painted by Leonardo da Vinci.", "was", "is", "were"], ["Paper ___ made from trees.", "is", "are", "makes"], ["The letters ___ last week.", "were sent", "was sent", "sent them"], ["This castle ___ built 500 years ago.", "was", "is", "were"], ["Rice ___ grown in many Asian countries.", "is", "are", "grows"], ["The cake ___ by the children.", "was eaten", "was ate", "ate"], ["Football ___ played all over the world.", "is", "are", "plays"]];
+  var TOPICS = [
+    /* level 1 */
+    {
+      id: "be",
+      lv: 1,
+      ic: "\u{1F64B}",
+      t: "am, is, are",
+      tr: "am, is, are (olmak)",
+      rule: "I am \xB7 he / she / it is \xB7 you / we / they are",
+      ruleTr: 'I ile "am", he/she/it ile "is", you/we/they ile "are" kullan\u0131l\u0131r.',
+      items: () => x(BE_S, BE_C, ([s, v], c) => [`${s} ___ ${c}.`, v, ...["am", "is", "are"].filter((z) => z !== v)])
+    },
+    {
+      id: "aan",
+      lv: 1,
+      ic: "\u{1F34E}",
+      t: "a or an",
+      tr: "a / an",
+      rule: "an before a, e, i, o, u sounds (an apple) \xB7 a before other sounds (a cat)",
+      ruleTr: 'Sesli harfle ba\u015Flayan kelimelerden \xF6nce "an", di\u011Ferlerinden \xF6nce "a" gelir.',
+      items: () => [...AN.map((w) => [`This is ___ ${w}.`, "an", "a"]), ...A_.map((w) => [`This is ___ ${w}.`, "a", "an"])]
+    },
+    {
+      id: "plural",
+      lv: 1,
+      ic: "\u270C\uFE0F",
+      t: "One and many",
+      tr: "Tekil ve \xE7o\u011Ful",
+      rule: "Most words add -s (cats). Some change: child \u2192 children, foot \u2192 feet, mouse \u2192 mice.",
+      ruleTr: "\xC7o\u011Fu kelimeye -s eklenir. Baz\u0131lar\u0131 de\u011Fi\u015Fir: child \u2192 children, foot \u2192 feet.",
+      items: () => PLURALS.map(([s, p]) => {
+        const w = [.../* @__PURE__ */ new Set([s + "s", s + "es", s.replace(/y$/, "ies"), s.replace(/f(e)?$/, "ves"), s])].filter((z) => z !== p).slice(0, 2);
+        return [`one ${s}, two ___`, p, ...w];
+      })
+    },
+    {
+      id: "this",
+      lv: 1,
+      ic: "\u{1F449}",
+      t: "this, that, these, those",
+      tr: "this, that, these, those",
+      rule: "this / these = near (here) \xB7 that / those = far (there) \xB7 this / that = one \xB7 these / those = many",
+      ruleTr: "Yak\u0131n: this (tek), these (\xE7ok). Uzak: that (tek), those (\xE7ok).",
+      items: () => TT.flatMap(([s, p]) => [[`\u{1F447} (here) ___ is my ${s}.`, "This", "That", "These"], [`\u{1F449} (there) ___ is my ${s}.`, "That", "This", "Those"], [`\u{1F447} (here) ___ are my ${p}.`, "These", "Those", "This"], [`\u{1F449} (there) ___ are my ${p}.`, "Those", "These", "That"]])
+    },
+    {
+      id: "pron",
+      lv: 1,
+      ic: "\u{1F466}",
+      t: "he, she, it, we, they",
+      tr: "\xD6zne zamirleri",
+      rule: "a boy \u2192 he \xB7 a girl \u2192 she \xB7 a thing or an animal \u2192 it \xB7 many \u2192 they \xB7 me and friends \u2192 we",
+      ruleTr: "Erkek: he, k\u0131z: she, e\u015Fya/hayvan: it, birden fazla: they, ben ve ba\u015Fkalar\u0131: we.",
+      items: () => PRON.map(([n, p, v]) => [`${n} ${v} in the garden. ___ ${v} happy.`, p, ...["He", "She", "It", "They", "We"].filter((z) => z !== p).sort(() => 0.5 - Math.random()).slice(0, 2)])
+    },
+    /* level 2 */
+    {
+      id: "have",
+      lv: 2,
+      ic: "\u{1F392}",
+      t: "have got, has got",
+      tr: "have got / has got",
+      rule: "I / you / we / they have got \xB7 he / she / it has got",
+      ruleTr: 'He/she/it ile "has got", di\u011Ferleriyle "have got" kullan\u0131l\u0131r.',
+      items: () => x(HAVE_S, HAVE_O, ([s, v], o) => [`${s} ___ got ${o}.`, v, v === "have" ? "has" : "have", "is"])
+    },
+    {
+      id: "poss",
+      lv: 2,
+      ic: "\u{1F3F7}\uFE0F",
+      t: "my, your, his, her\u2026",
+      tr: "\u0130yelik s\u0131fatlar\u0131",
+      rule: "I \u2192 my \xB7 you \u2192 your \xB7 he \u2192 his \xB7 she \u2192 her \xB7 it \u2192 its \xB7 we \u2192 our \xB7 they \u2192 their",
+      ruleTr: "Sahiplik: I \u2192 my, you \u2192 your, he \u2192 his, she \u2192 her, it \u2192 its, we \u2192 our, they \u2192 their.",
+      items: () => [["This is Ali. ___ bag is blue.", "His", "Her", "Their"], ["This is Elif. ___ bag is red.", "Her", "His", "Its"], ["This is our cat. ___ name is Tekir.", "Its", "His", "Their"], ["These are my friends. ___ house is big.", "Their", "Our", "His"], ["I have a dog. ___ dog is brown.", "My", "Your", "Her"], ["We have a teacher. ___ teacher is nice.", "Our", "Their", "My"], ["You have a pen. Is this ___ pen?", "your", "my", "his"], ["This is my brother. ___ name is Can.", "His", "Her", "Its"], ["My grandma is old. ___ hair is white.", "Her", "His", "Their"], ["The children are happy. ___ teacher is here.", "Their", "Our", "His"], ["We love ___ school.", "our", "their", "your"], ["I wash ___ hands before lunch.", "my", "your", "his"]]
+    },
+    {
+      id: "there",
+      lv: 2,
+      ic: "\u{1F3E1}",
+      t: "there is, there are",
+      tr: "there is / there are",
+      rule: "there is + one (there is a cat) \xB7 there are + many (there are two cats)",
+      ruleTr: 'Tek \u015Fey i\xE7in "there is", birden fazla i\xE7in "there are" (var).',
+      items: () => [...x(THERE_1, PLACES, (o, p) => [`There ___ ${o} ${p}.`, "is", "are"]), ...x(THERE_N, PLACES, (o, p) => [`There ___ ${o} ${p}.`, "are", "is"])]
+    },
+    {
+      id: "prep",
+      lv: 2,
+      ic: "\u{1F4E6}",
+      t: "in, on, under, next to, behind",
+      tr: "Yer edatlar\u0131",
+      rule: "in = inside \xB7 on = on top \xB7 under = below \xB7 next to = beside \xB7 behind = at the back",
+      ruleTr: "in = i\xE7inde, on = \xFCst\xFCnde, under = alt\u0131nda, next to = yan\u0131nda, behind = arkas\u0131nda.",
+      items: () => SCENE_A.flatMap(([an, ae]) => SCENE_B.flatMap(([bn, be, rels]) => rels.map((r) => ({ s: `The ${an} is ___ the ${bn}.`, a: r, w: rels.filter((z) => z !== r).sort(() => 0.5 - Math.random()).slice(0, 2), scene: { a: ae, b: be, rel: r } }))))
+    },
+    {
+      id: "can",
+      lv: 2,
+      ic: "\u{1F998}",
+      t: "can, can't",
+      tr: "can / can't (yapabilmek)",
+      rule: "can = I am able to \xB7 can't = I am not able to \xB7 after can: the verb with no -s (she can swim)",
+      ruleTr: `"can" = yapabilir, "can't" = yapamaz. Can'den sonra fiil yal\u0131n kal\u0131r.`,
+      items: () => CAN.map(([s, v, ok]) => [`${s} ___ ${v}. ${ok ? "\u2705" : "\u274C"}`, ok ? "can" : "can't", ok ? "can't" : "can"])
+    },
+    /* level 3 */
+    {
+      id: "pres",
+      lv: 3,
+      ic: "\u26BD",
+      t: "Present simple: he plays",
+      tr: "Geni\u015F zaman: he plays",
+      rule: "he / she / it + verb-s (she plays, he watches, it flies) \xB7 I / you / we / they + verb (they play)",
+      ruleTr: "Geni\u015F zamanda he/she/it ile fiile -s eklenir: she plays, he watches, it flies.",
+      items: () => [...x(S3, V3, (s, [b, t, c]) => [`${s} ___ ${c}.`, t, b, b + "ing"]), ...x(SP, V3.slice(0, 8), (s, [b, t, c]) => [`${s} ___ ${c}.`, b, t, b + "ing"])]
+    },
+    {
+      id: "do",
+      lv: 3,
+      ic: "\u2753",
+      t: "do, does, don't, doesn't",
+      tr: "do / does, don't / doesn't",
+      rule: "Questions: Do you\u2026? Does he\u2026? \xB7 Negative: I don't\u2026 / she doesn't\u2026 \xB7 the verb stays plain (Does she like\u2026?)",
+      ruleTr: "Soru: Do you\u2026? Does he\u2026? Olumsuz: don't / doesn't. Fiil yal\u0131n kal\u0131r.",
+      items: () => [...x(DO_S, LIKES, ([s, d], o) => [`___ ${s} like ${o}?`, d, d === "Do" ? "Does" : "Do", "Is"]), ...x(DONT_S, LIKES, ([s, d], o) => [`${s} ___ like ${o}.`, d, d === "don't" ? "doesn't" : "don't", "not"])]
+    },
+    {
+      id: "freq",
+      lv: 3,
+      ic: "\u{1F501}",
+      t: "always, usually, often, never",
+      tr: "S\u0131kl\u0131k zarflar\u0131",
+      rule: "The word goes before the verb (I always eat breakfast) but after am / is / are (she is always happy).",
+      ruleTr: "S\u0131kl\u0131k zarf\u0131 fiilden \xF6nce gelir (I always eat), am/is/are'dan sonra gelir (she is always happy).",
+      items: () => [...FREQ.map(([s, f, v]) => {
+        const [verb, ...rest] = v.split(" "), after = `${s} ${verb} ${f}${rest.length ? " " + rest.join(" ") : ""}.`;
+        const front = `${cap(f)} ${s === "I" ? "I" : s.replace(/^My /, "my ").replace(/^(He|She|We|They)$/, (m) => m.toLowerCase())} ${v}.`;
+        return { right: `${s} ${f} ${v}.`, wrongs: f === "always" || f === "never" ? [after, front] : [after] };
+      }), ...[["She", "always", "happy", "is"], ["They", "never", "late", "are"], ["We", "usually", "tired on Fridays", "are"], ["My cat", "often", "hungry", "is"]].map(([s, f, c, be]) => ({ right: `${s} ${be} ${f} ${c}.`, wrongs: [`${s} ${f} ${be} ${c}.`] }))]
+    },
+    {
+      id: "qw",
+      lv: 3,
+      ic: "\u{1F575}\uFE0F",
+      t: "what, where, when, who, how",
+      tr: "Soru kelimeleri",
+      rule: "what = thing \xB7 where = place \xB7 when = time \xB7 who = person \xB7 how = way / how old / how many \xB7 why = reason",
+      ruleTr: "what = ne, where = nerede, when = ne zaman, who = kim, how = nas\u0131l, why = neden, how many = ka\xE7 tane.",
+      items: () => QW.map(([s, a]) => [s, a, ...["What", "Where", "When", "Who", "How", "Why", "How many"].filter((z) => z !== a).sort(() => 0.5 - Math.random()).slice(0, 2)])
+    },
+    {
+      id: "ing",
+      lv: 3,
+      ic: "\u{1F483}",
+      t: "I like + -ing",
+      tr: "like / love / hate + -ing",
+      rule: "like, love, enjoy, hate + verb-ing (I like swimming) \xB7 run \u2192 running, dance \u2192 dancing",
+      ruleTr: "like, love, enjoy, hate'ten sonra fiil -ing al\u0131r: I like swimming.",
+      items: () => x(LIKE_S, ING, (s, [b, i, w]) => [`${s} ___${s.startsWith("Do") ? "?" : "."}`.replace("___", `___ (${b})`), i, b, w])
+    },
+    /* level 4 */
+    {
+      id: "cont",
+      lv: 4,
+      ic: "\u{1F3C3}",
+      t: "Present continuous: is running",
+      tr: "\u015Eimdiki zaman",
+      rule: "am / is / are + verb-ing for now (Look! She is dancing.) \xB7 run \u2192 running, sit \u2192 sitting",
+      ruleTr: "\u015Eu an olan \u015Feyler: am/is/are + fiil-ing. Look! She is dancing.",
+      items: () => x(PC_S, PC_V, ([s, be], [b, i, t]) => [`Look! ${s} ___ (${b}).`, `${be} ${i}`, s === "I" || be === "are" ? b : t, `${be === "am" ? "is" : be === "is" ? "are" : "is"} ${i}`])
+    },
+    {
+      id: "sc",
+      lv: 4,
+      ic: "\u23F0",
+      t: "Every day or now?",
+      tr: "Geni\u015F zaman m\u0131 \u015Fimdiki zaman m\u0131?",
+      rule: "every day, usually \u2192 present simple (she walks) \xB7 now, look!, at the moment \u2192 present continuous (she is walking)",
+      ruleTr: "Her g\xFCn / genellikle \u2192 geni\u015F zaman. \u015Eimdi / bak! \u2192 \u015Fimdiki zaman.",
+      items: () => [...x(SC_T1, SC, (t, [b, s3, i, c]) => [`${t} she ___ ${c}.`, s3, `is ${i}`, b]), ...x(SC_T2, SC, (t, [b, s3, i, c]) => [`${t} she ___ ${c}.`, `is ${i}`, s3, i])]
+    },
+    {
+      id: "obj",
+      lv: 4,
+      ic: "\u{1F91D}",
+      t: "me, him, her, them\u2026",
+      tr: "Nesne zamirleri",
+      rule: "After a verb: me, you, him, her, it, us, them (I like her. Help us!)",
+      ruleTr: "Fiilden sonra nesne zamiri: me, you, him, her, it, us, them.",
+      items: () => OBJ.map(([s, a, w]) => [s, a, w, ...["me", "him", "her", "it", "us", "them"].filter((z) => z !== a).sort(() => 0.5 - Math.random()).slice(0, 1)])
+    },
+    {
+      id: "some",
+      lv: 4,
+      ic: "\u{1F36A}",
+      t: "some, any",
+      tr: "some / any",
+      rule: "some in positive sentences (there is some milk) \xB7 any in questions and negatives (are there any\u2026? there aren't any\u2026)",
+      ruleTr: 'Olumlu c\xFCmlede "some", soru ve olumsuz c\xFCmlede "any".',
+      items: () => SOME.map(([s, a]) => [s, a, a === "some" ? "any" : "some"])
+    },
+    {
+      id: "much",
+      lv: 4,
+      ic: "\u{1F95B}",
+      t: "much, many",
+      tr: "much / many",
+      rule: "many + things you can count (many apples) \xB7 much + things you can't count (much milk)",
+      ruleTr: "Say\u0131labilen: many (many apples). Say\u0131lamayan: much (much milk).",
+      items: () => MUCH.map(([s, a]) => [s, a, a === "much" ? "many" : "much"])
+    },
+    /* level 5 */
+    {
+      id: "was",
+      lv: 5,
+      ic: "\u{1F4C5}",
+      t: "was, were",
+      tr: "was / were",
+      rule: "Past of be: I / he / she / it was \xB7 you / we / they were",
+      ruleTr: 'Ge\xE7mi\u015F zaman "olmak": I/he/she/it \u2192 was, you/we/they \u2192 were.',
+      items: () => x(WAS_S, WAS_C, ([s, v], c) => [`${s} ___ ${c}.`, v, v === "was" ? "were" : "was", v === "was" ? "is" : "are"])
+    },
+    {
+      id: "ed",
+      lv: 5,
+      ic: "\u2705",
+      t: "Past simple: played",
+      tr: "Ge\xE7mi\u015F zaman: -ed",
+      rule: "Regular verbs add -ed: play \u2192 played \xB7 stop \u2192 stopped \xB7 study \u2192 studied \xB7 like \u2192 liked",
+      ruleTr: "D\xFCzenli fiillere -ed eklenir: play \u2192 played, stop \u2192 stopped, study \u2192 studied.",
+      items: () => x(PAST_S, REG, (s, [b, p, w, c]) => [`Yesterday ${s} ___ (${b}) ${c}.`, p, w, b])
+    },
+    {
+      id: "irr",
+      lv: 5,
+      ic: "\u{1F300}",
+      t: "Irregular past: went, ate",
+      tr: "D\xFCzensiz fiiller",
+      rule: "Some verbs change: go \u2192 went, eat \u2192 ate, see \u2192 saw, have \u2192 had, buy \u2192 bought\u2026",
+      ruleTr: "D\xFCzensiz fiiller de\u011Fi\u015Fir: go \u2192 went, eat \u2192 ate, see \u2192 saw, buy \u2192 bought.",
+      items: () => x(PAST_S, IRR, (s, [b, p, w, c]) => [`Last week ${s} ___ (${b}) ${c}.`, p, w, b])
+    },
+    {
+      id: "did",
+      lv: 5,
+      ic: "\u{1F914}",
+      t: "Did\u2026? didn't",
+      tr: "Did\u2026? / didn't",
+      rule: "Questions: Did you go\u2026? \xB7 Negative: I didn't go\u2026 \xB7 after did / didn't the verb is plain (go, not went)",
+      ruleTr: "Ge\xE7mi\u015F soru: Did you\u2026? Olumsuz: didn't. Ard\u0131ndan fiil yal\u0131n kal\u0131r.",
+      items: () => DID
+    },
+    /* level 6 */
+    {
+      id: "comp",
+      lv: 6,
+      ic: "\u{1F4CF}",
+      t: "bigger, more beautiful",
+      tr: "Kar\u015F\u0131la\u015Ft\u0131rma",
+      rule: "short words + -er (taller, bigger, easier) \xB7 long words: more + word (more expensive) \xB7 good \u2192 better, bad \u2192 worse \xB7 + than",
+      ruleTr: 'K\u0131sa s\u0131fat + -er, uzun s\u0131fat: more + s\u0131fat. good \u2192 better, bad \u2192 worse. "than" = -den daha.',
+      items: () => COMP.map(([s, b, a, ...w]) => [s.replace("___", `___ (${b})`), a, ...w.slice(0, 2)])
+    },
+    {
+      id: "sup",
+      lv: 6,
+      ic: "\u{1F3C6}",
+      t: "the biggest, the most\u2026",
+      tr: "En \xFCst\xFCnl\xFCk",
+      rule: "the + word-est (the tallest, the biggest) \xB7 the most + long word (the most expensive) \xB7 good \u2192 the best, bad \u2192 the worst",
+      ruleTr: "the + s\u0131fat-est, uzun s\u0131fat: the most + s\u0131fat. good \u2192 the best, bad \u2192 the worst.",
+      items: () => SUP.map(([s, b, a, ...w]) => [s.replace("___", `___ (${b})`), a, ...w.slice(0, 2)])
+    },
+    {
+      id: "going",
+      lv: 6,
+      ic: "\u{1F5D3}\uFE0F",
+      t: "going to",
+      tr: "going to (gelecek plan\u0131)",
+      rule: "Plans: am / is / are + going to + verb (I am going to visit my grandma.)",
+      ruleTr: "Planlar: am/is/are + going to + fiil.",
+      items: () => [...x(GOING_S, GOING_C, ([s, be], c) => [`${s} ___ ${c}.`, `${be} going to`, "going to", `${be === "is" ? "are" : "is"} going to`]), ["Look at the clouds! It ___ rain.", "is going to", "going to", "are going to"]]
+    },
+    {
+      id: "must",
+      lv: 6,
+      ic: "\u{1F6A6}",
+      t: "must, mustn't",
+      tr: "must / mustn't",
+      rule: "must = it is a rule, do it \xB7 mustn't = it is not allowed, don't do it",
+      ruleTr: `"must" = zorunlu, yapmal\u0131s\u0131n. "mustn't" = yasak, yapmamal\u0131s\u0131n.`,
+      items: () => MUST.map(([s, a]) => [s, a, a === "must" ? "mustn't" : "must"])
+    },
+    /* level 7 */
+    {
+      id: "will",
+      lv: 7,
+      ic: "\u{1F52E}",
+      t: "will, won't",
+      tr: "will (gelecek)",
+      rule: "will + verb for the future, promises and quick decisions (I will help you) \xB7 won't = will not",
+      ruleTr: "Gelecek, s\xF6z ve ani kararlar: will + fiil. won't = will not.",
+      items: () => WILL
+    },
+    {
+      id: "pp",
+      lv: 7,
+      ic: "\u{1F30D}",
+      t: "Present perfect: have been",
+      tr: "Present perfect",
+      rule: "have / has + past participle (I have seen, she has eaten) \xB7 ever, never, just, yet",
+      ruleTr: "have/has + fiilin 3. hali: I have seen. Deneyimler i\xE7in ever, never kullan\u0131l\u0131r.",
+      items: () => PP
+    },
+    {
+      id: "should",
+      lv: 7,
+      ic: "\u{1F4A1}",
+      t: "should, shouldn't",
+      tr: "should / shouldn't (tavsiye)",
+      rule: "should = it is a good idea \xB7 shouldn't = it is not a good idea",
+      ruleTr: `"should" = yapsan iyi olur, "shouldn't" = yapmasan iyi olur.`,
+      items: () => SHOULD.map(([s, a]) => [s, a, a === "should" ? "shouldn't" : "should"])
+    },
+    {
+      id: "poss2",
+      lv: 7,
+      ic: "\u{1F436}",
+      t: "'s and whose",
+      tr: "\u0130yelik 's ve whose",
+      rule: "one owner: the dog's ball \xB7 many owners with -s: the boys' room \xB7 children's \xB7 Whose\u2026? asks who it belongs to",
+      ruleTr: "Sahiplik: the dog's ball. \xC7o\u011Ful -s: the boys' room. Whose\u2026? = kimin?",
+      items: () => POSS
+    },
+    /* level 8 */
+    {
+      id: "pcont",
+      lv: 8,
+      ic: "\u{1F3AC}",
+      t: "Past continuous: was doing",
+      tr: "Ge\xE7mi\u015Fte s\xFCren eylem",
+      rule: "was / were + verb-ing for an action in progress in the past (I was watching TV when the phone rang.)",
+      ruleTr: "Ge\xE7mi\u015Fte devam eden eylem: was/were + fiil-ing. K\u0131sa eylem ge\xE7mi\u015F zamanla gelir.",
+      items: () => PCONT
+    },
+    {
+      id: "cond",
+      lv: 8,
+      ic: "\u{1F327}\uFE0F",
+      t: "If it rains, we will\u2026",
+      tr: "Birinci ko\u015Ful c\xFCmlesi",
+      rule: 'If + present, will + verb (If it rains, we will stay at home.) \xB7 no "will" after if',
+      ruleTr: 'If + geni\u015F zaman, will + fiil. "If"ten sonra will gelmez.',
+      items: () => COND
+    },
+    {
+      id: "rel",
+      lv: 8,
+      ic: "\u{1F517}",
+      t: "who, which, where",
+      tr: "\u0130lgi zamirleri",
+      rule: "who for people \xB7 which for things and animals \xB7 where for places",
+      ruleTr: "\u0130nsanlar i\xE7in who, e\u015Fya/hayvan i\xE7in which, yerler i\xE7in where.",
+      items: () => REL
+    },
+    {
+      id: "pass",
+      lv: 8,
+      ic: "\u{1F3ED}",
+      t: "Passive: is made, was built",
+      tr: "Edilgen yap\u0131",
+      rule: "be + past participle when the action matters more than who did it (Paper is made from trees.)",
+      ruleTr: "Edilgen: be + fiilin 3. hali. Paper is made from trees.",
+      items: () => PASS
+    }
+  ];
+  var WORLDS = [
+    { lv: 1, name: "Seed Island", tr: "Tohum Adas\u0131", ic: "\u{1F331}", cefr: "Starters 1 \xB7 Pre-A1", c1: "#d3f9d8", c2: "#2f9e44" },
+    { lv: 2, name: "Flower Valley", tr: "\xC7i\xE7ek Vadisi", ic: "\u{1F33C}", cefr: "Starters 2 \xB7 Pre-A1", c1: "#fff3bf", c2: "#f08c00" },
+    { lv: 3, name: "Jungle Path", tr: "Orman Yolu", ic: "\u{1F334}", cefr: "Movers 1 \xB7 A1", c1: "#c3fae8", c2: "#0ca678" },
+    { lv: 4, name: "River Town", tr: "Nehir Kasabas\u0131", ic: "\u{1F6F6}", cefr: "Movers 2 \xB7 A1", c1: "#d0ebff", c2: "#1c7ed6" },
+    { lv: 5, name: "Time Desert", tr: "Zaman \xC7\xF6l\xFC", ic: "\u{1F3DC}\uFE0F", cefr: "Flyers 1 \xB7 A2", c1: "#ffe8cc", c2: "#e8590c" },
+    { lv: 6, name: "Mountain Peak", tr: "Da\u011F Zirvesi", ic: "\u{1F3D4}\uFE0F", cefr: "Flyers 2 \xB7 A2", c1: "#e5dbff", c2: "#7048e8" },
+    { lv: 7, name: "Ocean Deep", tr: "Derin Okyanus", ic: "\u{1F419}", cefr: "A2 Key", c1: "#c5f6fa", c2: "#1098ad" },
+    { lv: 8, name: "Space Station", tr: "Uzay \u0130stasyonu", ic: "\u{1F680}", cefr: "B1 Preliminary", c1: "#dbe4ff", c2: "#364fc7" }
+  ];
+
+  // grammar/js/levels.js
+  var STAGE_PASS = 0.8;
+  var BOSS_PASS = 0.85;
+  var levelTopics = (lv) => TOPICS.filter((t) => t.lv === lv);
+  var ITEMS = {};
+  for (const t of TOPICS) ITEMS[t.id] = t.items().map((it) => Array.isArray(it) ? { s: it[0], a: it[1], w: it.slice(2) } : it).map((it, i) => ({ ...it, id: `${t.id}.${i}` }));
+  var itemsOf = (id) => ITEMS[id];
+  var STAGE_T = {
+    learn: ["Learn", "\xD6\u011Fren", "\u{1F4D8}"],
+    practice: ["Practice", "Al\u0131\u015Ft\u0131rma", "\u270F\uFE0F"],
+    build: ["Build", "C\xFCmle kur", "\u{1F9F1}"],
+    master: ["Master", "Ustala\u015F", "\u{1F3AF}"],
+    review: ["Treasure review", "Hazine tekrar\u0131", "\u{1F381}"],
+    challenge: ["Challenge", "Meydan okuma", "\u2694\uFE0F"],
+    boss: ["Checkpoint", "Kontrol noktas\u0131", "\u{1F451}"]
+  };
+  function stagesOf(lv) {
+    const T = levelTopics(lv).map((t) => t.id), out = [];
+    const push = (type, topics, forms, n = 5) => out.push({ id: `${lv}-${out.length + 1}`, lv, n: out.length + 1, type, topics, forms, q: n, pass: type === "boss" ? BOSS_PASS : STAGE_PASS, t: STAGE_T[type] });
+    T.forEach((id, i) => {
+      push("learn", [id], ["gap"]);
+      push("practice", [id], ["gap", "right"]);
+      push("build", [id], ["order", "gap"]);
+      if (T.length === 4) push("master", [id], ["right", "order"]);
+      if (i === 1) push("review", T.slice(0, 2), ["gap", "right", "order"]);
+      if (i === 3) push("review", T.slice(0, 4), ["gap", "right", "order"]);
+      if (i === 4) push("review", T.slice(), ["gap", "right", "order"]);
+    });
+    push("challenge", T.slice(), ["right", "order"], 6);
+    push("boss", T.slice(), ["gap", "right", "order"], 20);
+    return out;
+  }
+  var STAGES = {};
+  for (const w of WORLDS) STAGES[w.lv] = stagesOf(w.lv);
+  function bestLevel(s) {
+    let top = s.glevel || 1;
+    for (const w of WORLDS) {
+      const boss = STAGES[w.lv][19];
+      if ((s.gmap || {})[boss.id] >= 2) top = Math.max(top, w.lv + 1);
+    }
+    return Math.min(top, WORLDS.length);
+  }
+  function unlocked(s, st) {
+    const top = bestLevel(s), map = s.gmap || {};
+    if (st.lv > top) return false;
+    if (st.lv < (s.glevel || 1)) return true;
+    if (st.n === 1) return true;
+    return (map[`${st.lv}-${st.n - 1}`] || 0) >= 2;
+  }
+  function currentStage(s) {
+    for (const w of WORLDS) {
+      if (w.lv < (s.glevel || 1)) continue;
+      for (const st of STAGES[w.lv]) if (unlocked(s, st) && !((s.gmap || {})[st.id] >= 2)) return st;
+    }
+    return STAGES[WORLDS.length][19];
+  }
+
+  // teacher/js/analysis.js
+  var GAMES = {
+    animals: { name: "Animal Safari", ic: "\u{1F981}", url: "../animal-safari-quiz-v2/" },
+    clothes: { name: "Clothes", ic: "\u{1F455}", url: "../clothes/" },
+    body: { name: "Body Parts", ic: "\u{1F590}\uFE0F", url: "../body/" },
+    grammar: { name: "Grammar Quest", ic: "\u{1F4DD}", url: "../grammar/" }
+  };
+  var EXTRA = { count: "Numbers and plurals", spell: "Spelling (missing letter)", build: "Word order (sentences)" };
+  var SKILLS = {
+    animals: { sort: "Pet, farm or wild", name: "Animal names", baby: "Baby animals", sound: "Animal sounds", describe: "Riddles and descriptions", ...EXTRA },
+    clothes: { where: "Where you wear it", name: "Clothes names", weather: "Clothes and weather", pair: "A pair of\u2026", describe: "Riddles", ...EXTRA, colour: "Colours" },
+    body: { name: "Body part names", where: "Where it is", plural: "Plurals (feet, teeth)", use: "What we use it for", describe: "Riddles and aches", ...EXTRA }
+  };
+  var TOPIC = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
+  function skillName(g, s) {
+    if (g === "grammar") return TOPIC[s] ? `L${TOPIC[s].lv} \xB7 ${TOPIC[s].t}` : s;
+    if (s === "sort") return g === "animals" ? SKILLS.animals.sort : "Sorting (Rush)";
+    if (s === "memory") return "Memory match";
+    return SKILLS[g] && SKILLS[g][s] || s;
+  }
+  function itemName(g, k) {
+    if (g !== "grammar" || !k) return k || "";
+    const [tid, i] = String(k).split("."), it = (itemsOf(tid) || [])[+i];
+    if (!it) return k;
+    return it.right || it.s.replace("___", `[${it.a}]`);
+  }
+  function advice(g, s) {
+    if (g === "grammar" && TOPIC[s]) {
+      const t = TOPIC[s], st = STAGES[t.lv].filter((x2) => x2.topics.length === 1 && x2.topics[0] === s).map((x2) => x2.id);
+      return { en: `Replay Grammar Quest stages ${st[0]}\u2013${st[st.length - 1]} (${t.t}). Rule: ${t.rule}`, tr: `Grammar Quest ${st[0]}\u2013${st[st.length - 1]} a\u015Famalar\u0131n\u0131 tekrar oynay\u0131n. Kural: ${t.ruleTr}` };
+    }
+    const game = GAMES[g] ? GAMES[g].name : g;
+    const tip = {
+      name: ["Start with Learn mode, then Memory match and the quiz.", "\xD6nce \xD6\u011Fren modu, sonra Haf\u0131za oyunu ve quiz."],
+      sort: ['Play Rush and the "where" questions; talk about the groups first.', "Rush oyununu oynay\u0131n; \xF6nce gruplar\u0131 konu\u015Fun."],
+      where: ['Play Rush and the "where" questions; talk about the groups first.', "Rush oyununu oynay\u0131n; \xF6nce gruplar\u0131 konu\u015Fun."],
+      baby: ["Use Learn mode (baby names are on each card) and Memory match.", "\xD6\u011Fren modunu (yavru isimleri kartlarda) ve Haf\u0131za oyununu kullan\u0131n."],
+      sound: ["Use Learn mode with sound on, then the sound questions.", "Sesi a\xE7\u0131k \xD6\u011Fren modu, sonra ses sorular\u0131."],
+      plural: ["Practise one / two with the body picture; stress feet and teeth.", "Tekil/\xE7o\u011Ful al\u0131\u015Ft\u0131rmas\u0131; feet ve teeth \xFCzerinde durun."],
+      count: ['Count real things in class (pens, chairs) out loud: "three pens"; point out the -s and the words that change (mice, feet).', "S\u0131n\u0131fta nesneleri say\u0131n (three pens); -s ekine ve de\u011Fi\u015Fen kelimelere (mice, feet) dikkat \xE7ekin."],
+      colour: ['Play "I spy something blue" with clothes in the room, then replay the colour questions.', 'S\u0131n\u0131ftaki k\u0131yafetlerle "I spy something blue" oynay\u0131n, sonra renk sorular\u0131n\u0131 tekrar edin.'],
+      spell: ["Use Learn mode and say each word letter by letter; then the missing-letter questions.", "\xD6\u011Fren modunda kelimeleri harf harf s\xF6yleyin; sonra eksik harf sorular\u0131."],
+      build: ['Say short model sentences together ("This is my hat."), then let the student build them on the board.', "K\u0131sa \xF6rnek c\xFCmleleri birlikte s\xF6yleyin (This is my hat.), sonra \xF6\u011Frenci tahtada kursun."],
+      describe: ["Read the riddles aloud together before the quiz.", "Quizden \xF6nce bilmeceleri birlikte okuyun."]
+    }[s] || ["Replay the quiz at this class level.", "Bu s\u0131n\u0131f seviyesinde quizi tekrar oynay\u0131n."];
+    return { en: `${game}: ${tip[0]}`, tr: `${game}: ${tip[1]}` };
+  }
+  var pct = (ok, n) => n ? Math.round(ok / n * 100) : null;
+  var DAY = 864e5;
+  function skillStats(log, now = Date.now()) {
+    const map = {};
+    for (const e of log) {
+      if (!e.s || e.m === "placement") continue;
+      const key = `${e.g}|${e.s}`;
+      const r = map[key] || (map[key] = { g: e.g, s: e.s, n: 0, ok: 0, rn: 0, rok: 0, on: 0, ook: 0, last: 0 });
+      r.n++;
+      if (e.ok) r.ok++;
+      if (now - e.t < 7 * DAY) {
+        r.rn++;
+        if (e.ok) r.rok++;
+      } else {
+        r.on++;
+        if (e.ok) r.ook++;
+      }
+      r.last = Math.max(r.last, e.t);
+    }
+    return Object.values(map).map((r) => ({ ...r, name: skillName(r.g, r.s), pct: pct(r.ok, r.n), recent: pct(r.rok, r.rn), before: pct(r.ook, r.on), trend: r.rn >= 3 && r.on >= 3 ? pct(r.rok, r.rn) - pct(r.ook, r.on) : null })).sort((a, b) => a.g.localeCompare(b.g) || a.name.localeCompare(b.name));
+  }
+  var weakSkills = (stats, min = 4, below = 60) => stats.filter((r) => r.n >= min && r.pct < below).sort((a, b) => a.pct - b.pct);
+  var strongSkills = (stats, min = 5, above = 85) => stats.filter((r) => r.n >= min && r.pct >= above).sort((a, b) => b.pct - a.pct);
+  function missedItems(log, top = 8) {
+    const map = {};
+    for (const e of log) {
+      if (!e.k || e.m === "placement") continue;
+      const key = `${e.g}|${e.k}`;
+      const r = map[key] || (map[key] = { g: e.g, k: e.k, n: 0, wrong: 0 });
+      r.n++;
+      if (!e.ok) r.wrong++;
+    }
+    return Object.values(map).filter((r) => r.wrong >= 2).sort((a, b) => b.wrong - a.wrong || b.wrong / b.n - a.wrong / a.n).slice(0, top).map((r) => ({ ...r, name: itemName(r.g, r.k) }));
+  }
+  function activity(log, days = 14, now = /* @__PURE__ */ new Date()) {
+    const out = [];
+    for (let i = days - 1; i >= 0; i--) {
+      const d = new Date(now);
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - i);
+      const a = d.getTime(), b = a + DAY, l = log.filter((e) => e.t >= a && e.t < b);
+      out.push({ day: d, n: l.length, ok: l.filter((e) => e.ok).length });
+    }
+    return out;
+  }
+  function classMatrix(log, students2, game) {
+    const skills = [...new Set(log.filter((e) => e.g === game && e.s && e.m !== "placement").map((e) => e.s))].sort((a, b) => skillName(game, a).localeCompare(skillName(game, b)));
+    const rows = students2.map((st) => {
+      const l = log.filter((e) => e.sid === st.id && e.g === game && e.m !== "placement");
+      const cells = skills.map((s) => {
+        const x2 = l.filter((e) => e.s === s);
+        return { n: x2.length, pct: pct(x2.filter((e) => e.ok).length, x2.length) };
+      });
+      return { st, cells, n: l.length, pct: pct(l.filter((e) => e.ok).length, l.length) };
+    });
+    return { skills: skills.map((s) => ({ s, name: skillName(game, s) })), rows };
+  }
+  function classNeeds(log, students2, min = 3) {
+    const ids = new Set(students2.map((s) => s.id));
+    const stats = skillStats(log.filter((e) => ids.has(e.sid)));
+    return stats.filter((r) => r.n >= min * 2 && r.pct < 65).map((r) => {
+      const struggling = students2.filter((st) => {
+        const l = log.filter((e) => e.sid === st.id && e.g === r.g && e.s === r.s);
+        return l.length >= min && pct(l.filter((e) => e.ok).length, l.length) < 60;
+      });
+      return { ...r, struggling };
+    }).sort((a, b) => a.pct - b.pct);
+  }
+  function toCSV(log, studentName2, className2) {
+    const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const rows = [["date", "time", "student", "class", "game", "mode", "skill", "item", "correct", "too slow", "level"]];
+    for (const e of log) {
+      const d = new Date(e.t);
+      rows.push([d.toLocaleDateString("en-CA"), d.toLocaleTimeString("en-GB"), studentName2(e.sid), className2(e.sid), GAMES[e.g] ? GAMES[e.g].name : e.g, e.m, skillName(e.g, e.s), itemName(e.g, e.k), e.ok ? 1 : 0, e.late ? 1 : 0, e.x || ""]);
+    }
+    return rows.map((r) => r.map(q).join(",")).join("\n");
+  }
+
+  // teacher/js/main.js
+  var app = document.getElementById("app");
+  var SESSION = "dd-teacher-session";
+  var DAY2 = 864e5;
+  var view = { name: "overview" };
+  async function hash(pin) {
+    const text = "dil-denklem:" + pin;
+    try {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return "s" + [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    } catch (e) {
+      let h = 2166136261;
+      for (const c of text) {
+        h ^= c.charCodeAt(0);
+        h = Math.imul(h, 16777619);
+      }
+      return "f" + (h >>> 0).toString(16);
+    }
+  }
+  function session() {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(SESSION));
+      return s && s.until > Date.now() ? s : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function setSession(t) {
+    try {
+      t ? sessionStorage.setItem(SESSION, JSON.stringify({ id: t.id, name: t.name, until: Date.now() + 3 * 36e5 })) : sessionStorage.removeItem(SESSION);
+    } catch (e) {
+    }
+  }
+  var head = (title, sub = "") => `<header class="tbar"><div><b>${title}</b><span>${sub}</span></div>${session() ? `<nav>${[["overview", "\u{1F3E0} Overview"], ["classes", "\u{1F3EB} Classes"], ["data", "\u{1F4BE} Data"]].map(([v, l]) => `<button class="${view.name === v ? "on" : ""}" data-go="${v}">${l}</button>`).join("")}<button data-act="logout">\u{1F512} Log out</button></nav>` : ""}</header>`;
+  var bar = (p) => p == null ? '<span class="na">\u2013</span>' : `<span class="pbar"><i style="width:${p}%;background:${col(p)}"></i></span><b>${p}%</b>`;
+  var col = (p) => p == null ? "#ced4da" : p < 50 ? "#e03131" : p < 70 ? "#f76707" : p < 85 ? "#f59f00" : "#2f9e44";
+  var ago = (t) => {
+    if (!t) return "never";
+    const d = Math.floor((Date.now() - t) / DAY2);
+    return d <= 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`;
+  };
+  var logOf = (sid) => data().log.filter((e) => e.sid === sid);
+  var studentName = (id) => (student(id) || {}).name || "(deleted)";
+  var className = (id) => {
+    const s = student(id);
+    const c = s && klass(s.classId);
+    return c ? c.name : "";
+  };
+  function render() {
+    if (!session()) return login();
+    ({ overview, classes: classes2, klass: klass2, student: student2, data: data2 })[view.name]();
+    window.scrollTo?.(0, 0);
+  }
+  function go(name, extra = {}) {
+    view = { name, ...extra };
+    render();
+  }
+  function login() {
+    const T = teachers();
+    app.innerHTML = head("Teacher area \xB7 \xD6\u011Fretmen alan\u0131", "DIL & DENKLEM") + `<section class="tpanel narrow">
+    ${T.length ? `<h2>Who are you? \xB7 Kimsiniz?</h2><div class="tlist">${T.map((t) => `<button class="tcard" data-act="pick" data-id="${t.id}">\u{1F469}\u200D\u{1F3EB} ${esc(t.name)}</button>`).join("")}</div>
+      <form id="pinf" class="tform" hidden><label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" required></label><button class="go">Log in \xB7 Giri\u015F</button><p class="err" id="err"></p></form>
+      <details><summary>Add another teacher \xB7 \xD6\u011Fretmen ekle</summary><p class="tr">Log in first, then add teachers in \u{1F4BE} Data.</p></details>` : `<h2>Create the first teacher account</h2><p class="tr">\u0130lk \xF6\u011Fretmen hesab\u0131n\u0131 olu\u015Fturun. The PIN keeps students out of this area. It is saved (scrambled) on this device only and cannot be recovered, so remember it.</p>
+      <form id="newt" class="tform"><label>Name \xB7 Ad<input id="tn" maxlength="30" required autocomplete="off"></label><label>PIN (4\u20138 digits)<input id="p1" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" required autocomplete="new-password"></label><label>PIN again \xB7 Tekrar<input id="p2" type="password" inputmode="numeric" maxlength="8" required autocomplete="new-password"></label><button class="go">Create \xB7 Olu\u015Ftur</button><p class="err" id="err"></p></form>`}
+    <p class="tr center"><a href="../">\u2190 Back to the games \xB7 Oyunlara d\xF6n</a></p></section>`;
+    let who = null;
+    app.onclick = (e) => {
+      const b = e.target.closest("[data-act=pick]");
+      if (b) {
+        who = teachers().find((t) => t.id === b.dataset.id);
+        app.querySelectorAll(".tcard").forEach((x2) => x2.classList.toggle("on", x2 === b));
+        const f = app.querySelector("#pinf");
+        f.hidden = false;
+        f.querySelector("#pin").focus();
+      }
+    };
+    app.onsubmit = async (e) => {
+      e.preventDefault();
+      const err = app.querySelector("#err");
+      if (e.target.id === "newt") {
+        const n = app.querySelector("#tn").value.trim(), p1 = app.querySelector("#p1").value, p2 = app.querySelector("#p2").value;
+        if (!/^\d{4,8}$/.test(p1)) {
+          err.textContent = "The PIN needs 4 to 8 digits.";
+          return;
+        }
+        if (p1 !== p2) {
+          err.textContent = "The two PINs are different.";
+          return;
+        }
+        const t = addTeacher(n, await hash(p1));
+        setSession(t);
+        go("overview");
+      }
+      if (e.target.id === "pinf" && who) {
+        if (await hash(app.querySelector("#pin").value) === who.pin) {
+          setSession(who);
+          go("overview");
+        } else {
+          err.textContent = "Wrong PIN. \xB7 Yanl\u0131\u015F PIN.";
+          app.querySelector("#pin").value = "";
+        }
+      }
+    };
+  }
+  function overview() {
+    const D2 = data(), now = Date.now(), week = D2.log.filter((e) => now - e.t < 7 * DAY2), today2 = D2.log.filter((e) => now - e.t < DAY2);
+    const real = students().filter((s) => !s.guest);
+    const act = activity(D2.log), max = Math.max(1, ...act.map((a) => a.n));
+    app.innerHTML = head(`Hello, ${esc(session().name)}`, "Overview \xB7 Genel bak\u0131\u015F") + `<section class="tpanel">
+    <div class="kpis"><div><b>${real.length}</b><span>students \xB7 \xF6\u011Frenci</span></div><div><b>${classes().length}</b><span>classes \xB7 s\u0131n\u0131f</span></div><div><b>${week.length}</b><span>answers this week</span></div><div><b>${week.length ? Math.round(week.filter((e) => e.ok).length / week.length * 100) + "%" : "\u2013"}</b><span>right this week</span></div><div><b>${new Set(today2.map((e) => e.sid)).size}</b><span>played today</span></div></div>
+    <h2>Activity \xB7 Son 14 g\xFCn</h2>
+    <div class="act">${act.map((a) => `<div title="${a.day.toLocaleDateString()} \xB7 ${a.n} answers"><i style="height:${a.n / max * 100}%"></i><small>${a.day.getDate()}</small></div>`).join("")}</div>
+    <h2>Classes \xB7 S\u0131n\u0131flar</h2>
+    ${classes().length ? `<div class="ccards">${classes().map((c) => {
+      const st = classStudents(c.id), ids = new Set(st.map((s) => s.id)), l = D2.log.filter((e) => ids.has(e.sid) && e.m !== "placement");
+      const needs = classNeeds(D2.log, st).slice(0, 3);
+      return `<button class="ccard" data-act="class" data-id="${c.id}"><b>${esc(c.name)}</b><small>Grade ${c.grade} \xB7 ${st.length} students \xB7 ${l.length} answers</small>${bar(l.length ? Math.round(l.filter((e) => e.ok).length / l.length * 100) : null)}${needs.length ? `<span class="needs">Needs: ${needs.map((n) => esc(n.name)).join(", ")}</span>` : '<span class="needs ok">No class-wide weak point yet</span>'}</button>`;
+    }).join("")}</div>` : `<p class="tr">No classes yet. Add one in \u{1F3EB} Classes. \xB7 Hen\xFCz s\u0131n\u0131f yok.</p>`}
+    ${real.filter((s) => !s.classId).length ? `<h2>Players without a class</h2><div class="chips">${real.filter((s) => !s.classId).map((s) => `<button data-act="student" data-id="${s.id}">${esc(s.name)}</button>`).join("")}</div>` : ""}
+  </section>`;
+    app.onclick = common((e) => {
+      const b = e.target.closest("[data-act]");
+      if (!b) return;
+      if (b.dataset.act === "class") go("klass", { id: b.dataset.id });
+      if (b.dataset.act === "student") go("student", { id: b.dataset.id });
+    });
+  }
+  function classes2() {
+    app.innerHTML = head("Classes \xB7 S\u0131n\u0131flar") + `<section class="tpanel">
+    <form id="addc" class="tform row"><label>Class name<input id="cn" maxlength="30" placeholder="4-A Monday" required autocomplete="off"></label><label>Grade<select id="cg"><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option><option value="5">5th & 6th</option></select></label><button class="go">Add class</button></form>
+    <div class="ccards">${classes().map((c) => `<button class="ccard" data-act="class" data-id="${c.id}"><b>${esc(c.name)}</b><small>Grade ${c.grade} \xB7 ${classStudents(c.id).length} students</small></button>`).join("") || '<p class="tr">No classes yet.</p>'}</div></section>`;
+    app.onclick = common((e) => {
+      const b = e.target.closest("[data-act=class]");
+      if (b) go("klass", { id: b.dataset.id });
+    });
+    app.onsubmit = (e) => {
+      e.preventDefault();
+      const c = addClass(app.querySelector("#cn").value.trim(), app.querySelector("#cg").value);
+      save(true);
+      go("klass", { id: c.id });
+    };
+  }
+  function klass2() {
+    const c = klass(view.id);
+    if (!c) return go("classes");
+    const st = classStudents(c.id), D2 = data(), game = view.game || "animals";
+    const M = classMatrix(D2.log, st, game), needs = classNeeds(D2.log, st);
+    app.innerHTML = head(esc(c.name), `Grade ${c.grade} \xB7 ${st.length} students`) + `<section class="tpanel">
+    <div class="trow"><form id="addn" class="tform grow"><label>Add students (one per line or commas)<textarea id="names" rows="2"></textarea></label><button class="go">Add</button></form>
+      <div class="tform"><label>Grade<select id="grade">${["2", "3", "4", "5"].map((g) => `<option value="${g}" ${c.grade === g ? "selected" : ""}>${g === "5" ? "5th & 6th" : g}</option>`).join("")}</select></label><button class="del" data-act="delclass">Delete class</button></div></div>
+    <h2>Class needs \xB7 S\u0131n\u0131f\u0131n ihtiya\xE7lar\u0131</h2>
+    ${needs.length ? `<div class="needlist">${needs.slice(0, 6).map((n) => {
+      const a = advice(n.g, n.s);
+      return `<div class="need"><span class="gi">${GAMES[n.g]?.ic || ""}</span><div><b>${esc(n.name)}</b> ${bar(n.pct)}<small>${n.struggling.length} student(s) below 60%: ${n.struggling.map((s) => esc(s.name)).join(", ") || "\u2013"}</small><p>\u{1F4A1} ${esc(a.en)}</p><p class="tr">${esc(a.tr)}</p></div></div>`;
+    }).join("")}</div>` : '<p class="tr">Not enough answers yet, or no skill below 65% for the class. \xB7 Yeterli veri yok ya da zay\u0131f konu yok.</p>'}
+    <h2>Progress by skill \xB7 Beceri tablosu</h2>
+    <div class="seg">${Object.entries(GAMES).map(([g, x2]) => `<button class="${g === game ? "on" : ""}" data-act="game" data-g="${g}">${x2.ic} ${x2.name}</button>`).join("")}</div>
+    ${M.skills.length ? `<div class="scroll"><table class="heat"><thead><tr><th>Student</th><th>All</th>${M.skills.map((s) => `<th title="${esc(s.name)}"><span>${esc(s.name)}</span></th>`).join("")}</tr></thead><tbody>${M.rows.map((r) => `<tr><th><button data-act="student" data-id="${r.st.id}">${esc(r.st.name)}</button></th><td style="background:${col(r.pct)}">${r.pct ?? "\u2013"}</td>${r.cells.map((x2) => `<td style="background:${col(x2.pct)}" title="${x2.n} answers">${x2.pct ?? ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="tr">% right \xB7 red &lt; 50 \xB7 orange &lt; 70 \xB7 yellow &lt; 85 \xB7 green \u2265 85 \xB7 blank = not played</p>` : `<p class="tr">No answers in ${GAMES[game].name} yet for this class.</p>`}
+    <h2>Students \xB7 \xD6\u011Frenciler</h2>
+    <div class="slist">${st.map((s) => {
+      const l = logOf(s.id);
+      const last = l.length ? l[l.length - 1].t : 0;
+      return `<div class="srow"><button data-act="student" data-id="${s.id}">${esc(s.av)} <b>${esc(s.name)}</b></button><small>${l.length} answers \xB7 last ${ago(last)} \xB7 grammar level ${s.glevel || "\u2013"}</small></div>`;
+    }).join("") || '<p class="tr">No students yet.</p>'}</div>
+  </section>`;
+    app.onclick = common((e) => {
+      const b = e.target.closest("[data-act]");
+      if (!b) return;
+      const a = b.dataset.act;
+      if (a === "student") go("student", { id: b.dataset.id, back: c.id });
+      if (a === "game") go("klass", { id: c.id, game: b.dataset.g });
+      if (a === "delclass") confirmBox(`Delete ${c.name}?`, "The students stay (without a class) with their progress. \xB7 \xD6\u011Frenciler kal\u0131r.", "Delete class", () => {
+        removeClass(c.id);
+        save(true);
+        go("classes");
+      });
+    });
+    app.onchange = (e) => {
+      if (e.target.id === "grade") {
+        updateClass(c.id, { grade: e.target.value });
+        save(true);
+        toast("Grade saved", "S\u0131n\u0131f kaydedildi", "\u2705");
+      }
+    };
+    app.onsubmit = (e) => {
+      e.preventDefault();
+      const names = app.querySelector("#names").value.split(/[\n,;]+/).map((x2) => x2.trim().replace(/\s+/g, " ").slice(0, 24)).filter(Boolean);
+      const have = new Set(st.map((s) => s.name.toLowerCase()));
+      names.filter((n) => !have.has(n.toLowerCase())).forEach((n) => addStudent(n, { grade: c.grade, classId: c.id }));
+      save(true);
+      go("klass", { id: c.id, game });
+    };
+  }
+  function student2() {
+    const s = student(view.id);
+    if (!s) return go("overview");
+    const l = logOf(s.id), stats = skillStats(l), weak = weakSkills(stats), strong = strongSkills(stats), missed = missedItems(l);
+    const L = levelInfo(s.xp), c = klass(s.classId), act = activity(l), max = Math.max(1, ...act.map((a) => a.n));
+    const passed = Object.values(s.gmap || {}).filter((v) => v >= 2).length, cur = s.glevel ? currentStage(s) : null;
+    const byGame = Object.keys(GAMES).map((g) => ({ g, list: stats.filter((r) => r.g === g) })).filter((x2) => x2.list.length);
+    app.innerHTML = head(`${esc(s.av)} ${esc(s.name)}`, `${c ? esc(c.name) + " \xB7 " : ""}Level ${L.l} \xB7 ${s.xp} XP \xB7 ${l.length} answers`) + `<section class="tpanel">
+    <p><button class="del" data-act="back">\u2190 Back</button></p>
+    <div class="kpis"><div><b>${l.length ? Math.round(l.filter((e) => e.ok).length / l.length * 100) + "%" : "\u2013"}</b><span>right overall</span></div><div><b>${s.glevel || "\u2013"}</b><span>grammar level</span></div><div><b>${passed}/160</b><span>grammar stages won</span></div><div><b>${Object.values(s.cards).reduce((n, g) => n + Object.keys(g).length, 0)}</b><span>album cards</span></div><div><b>${ago(l.length ? l[l.length - 1].t : 0)}</b><span>last played</span></div></div>
+    <h2>Needs \xB7 \u0130htiya\xE7lar</h2>
+    ${weak.length ? `<div class="needlist">${weak.slice(0, 5).map((r) => {
+      const a = advice(r.g, r.s);
+      return `<div class="need"><span class="gi">${GAMES[r.g]?.ic || ""}</span><div><b>${esc(r.name)}</b> ${bar(r.pct)} <small>${r.n} answers${r.trend != null ? ` \xB7 ${r.trend >= 0 ? "\u2197" : "\u2198"} ${r.trend > 0 ? "+" : ""}${r.trend} pts this week` : ""}</small><p>\u{1F4A1} ${esc(a.en)}</p><p class="tr">${esc(a.tr)}</p></div></div>`;
+    }).join("")}</div>` : `<p class="tr">${l.length < 10 ? "Not enough answers yet (at least a few games). \xB7 Yeterli veri yok." : "No weak skill: well done! \xB7 Zay\u0131f beceri yok."}</p>`}
+    ${strong.length ? `<p><b>Strong \xB7  G\xFC\xE7l\xFC:</b> ${strong.slice(0, 6).map((r) => `${esc(r.name)} (${r.pct}%)`).join(" \xB7 ")}</p>` : ""}
+    ${missed.length ? `<h2>Most missed \xB7 En \xE7ok yanl\u0131\u015F</h2><ul class="missed">${missed.map((m) => `<li>${GAMES[m.g]?.ic || ""} <b>${esc(m.name)}</b> <small>${m.wrong} wrong of ${m.n}</small></li>`).join("")}</ul>` : ""}
+    <h2>All skills \xB7 T\xFCm beceriler</h2>
+    ${byGame.map(({ g, list }) => `<h3>${GAMES[g].ic} ${GAMES[g].name}</h3><div class="skills">${list.map((r) => `<div class="sk"><span>${esc(r.name)}</span>${bar(r.pct)}<small>${r.n}${r.trend != null ? ` \xB7 ${r.trend >= 0 ? "\u2197" : "\u2198"}` : ""}</small></div>`).join("")}</div>`).join("") || '<p class="tr">No answers yet.</p>'}
+    <h2>Activity \xB7 Son 14 g\xFCn</h2>
+    <div class="act">${act.map((a) => `<div title="${a.day.toLocaleDateString()} \xB7 ${a.n} answers"><i style="height:${a.n / max * 100}%"></i><small>${a.day.getDate()}</small></div>`).join("")}</div>
+    <h2>Grammar Quest</h2>
+    <p>${s.glevel ? `Level ${s.glevel} (${WORLDS[s.glevel - 1].cefr}) \xB7 next stage <b>${cur ? cur.id : "\u2013"}</b> \xB7 ${passed} stages won` : "Not started (no placement test yet)."}</p>
+    <div class="tform row"><label>Set grammar level<select id="glevel"><option value="">\u2013</option>${WORLDS.map((w) => `<option value="${w.lv}" ${s.glevel === w.lv ? "selected" : ""}>${w.lv} \xB7 ${w.name} (${w.cefr})</option>`).join("")}</select></label>
+    <label>Class<select id="cls"><option value="">(none)</option>${classes().map((k) => `<option value="${k.id}" ${s.classId === k.id ? "selected" : ""}>${esc(k.name)}</option>`).join("")}</select></label></div>
+    <p class="tr">Setting the level opens it and every level below it.</p>
+    <div class="btns"><button class="del" data-act="clear">Clear ${esc(s.name)}'s answers</button><button class="del danger" data-act="remove">Delete student</button></div>
+  </section>`;
+    app.onclick = common((e) => {
+      const b = e.target.closest("[data-act]");
+      if (!b) return;
+      const a = b.dataset.act;
+      if (a === "back") view.back ? go("klass", { id: view.back }) : go("overview");
+      if (a === "clear") confirmBox(`Clear ${s.name}'s answers?`, "Progress tables restart; XP, album and grammar stages stay.", "Clear", () => {
+        clearLog(s.id);
+        go("student", { id: s.id, back: view.back });
+      });
+      if (a === "remove") confirmBox(`Delete ${s.name}?`, "Their answers, album and progress are deleted.", "Delete", () => {
+        removeStudent(s.id);
+        save(true);
+        view.back ? go("klass", { id: view.back }) : go("overview");
+      });
+    });
+    app.onchange = (e) => {
+      if (e.target.id === "glevel") {
+        updateStudent(s.id, { glevel: e.target.value ? +e.target.value : null });
+        save(true);
+        toast("Grammar level saved", "Seviye kaydedildi", "\u2705");
+        go("student", view);
+      }
+      if (e.target.id === "cls") {
+        const k = klass(e.target.value);
+        updateStudent(s.id, { classId: k ? k.id : null, ...k ? { grade: k.grade } : {} });
+        save(true);
+        toast("Class saved", "S\u0131n\u0131f kaydedildi", "\u2705");
+      }
+    };
+  }
+  function data2() {
+    const D2 = data();
+    app.innerHTML = head("Data \xB7 Veri") + `<section class="tpanel">
+    <h2>Export answers \xB7 Cevaplar\u0131 d\u0131\u015Fa aktar</h2>
+    <p class="tr">${D2.log.length} answers saved on this device (the newest 20,000 are kept).</p>
+    <div class="btns"><button class="go" data-act="csv">\u2B07 Download CSV (Excel)</button><button class="go alt" data-act="copycsv">Copy CSV</button></div>
+    <h2>Backup \xB7 Yedek</h2>
+    <p class="tr">Save everything (classes, students, answers, progress) to a file, or move it to another device.</p>
+    <div class="btns"><button class="go" data-act="backup">\u2B07 Download backup</button><label class="go alt filebtn">\u2B06 Restore backup<input type="file" id="restore" accept=".json,application/json" hidden></label></div>
+    <h2>Teachers \xB7 \xD6\u011Fretmenler</h2>
+    <div class="slist">${teachers().map((t) => `<div class="srow"><b>\u{1F469}\u200D\u{1F3EB} ${esc(t.name)}</b>${t.id !== session().id ? `<button class="del" data-act="rmt" data-id="${t.id}">Remove</button>` : "<small>(you)</small>"}</div>`).join("")}</div>
+    <form id="addt" class="tform row"><label>Name<input id="tn" maxlength="30" required autocomplete="off"></label><label>PIN (4\u20138 digits)<input id="tp" type="password" inputmode="numeric" maxlength="8" required autocomplete="new-password"></label><button class="go">Add teacher</button><p class="err" id="err"></p></form>
+    <h2>Privacy \xB7 Gizlilik</h2>
+    <p class="tr">Names and answers are stored only in this browser, on this device. Nothing is sent to a server. Use first names only. Deleting a student deletes their data; "Clear all answers" empties the progress tables.</p>
+    <div class="btns"><button class="del danger" data-act="clearall">Clear all answers</button></div>
+  </section>`;
+    const file = (name, text, type) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], { type }));
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        URL.revokeObjectURL(a.href);
+        a.remove();
+      }, 500);
+    };
+    const csv = () => toCSV(D2.log, studentName, className);
+    app.onclick = common((e) => {
+      const b = e.target.closest("[data-act]");
+      if (!b) return;
+      const a = b.dataset.act, stamp = today();
+      if (a === "csv") file(`dil-denklem-answers-${stamp}.csv`, "\uFEFF" + csv(), "text/csv");
+      if (a === "copycsv") {
+        try {
+          navigator.clipboard.writeText(csv()).then(() => toast("Copied", "Kopyaland\u0131", "\u{1F4CB}"));
+        } catch (x2) {
+          toast("Copy not allowed here", "", "\u26A0\uFE0F");
+        }
+      }
+      if (a === "backup") file(`dil-denklem-backup-${stamp}.json`, exportAll(), "application/json");
+      if (a === "rmt") confirmBox("Remove this teacher?", "", "Remove", () => {
+        removeTeacher(b.dataset.id);
+        go("data");
+      });
+      if (a === "clearall") confirmBox("Clear all answers?", "All progress tables restart. Students, XP and albums stay.", "Clear all", () => {
+        clearLog();
+        go("data");
+      });
+    });
+    app.onchange = (e) => {
+      if (e.target.id !== "restore" || !e.target.files[0]) return;
+      const r = new FileReader();
+      r.onload = () => confirmBox("Restore this backup?", "It replaces everything on this device.", "Restore", () => {
+        try {
+          importAll(r.result);
+          toast("Backup restored", "Yedek geri y\xFCklendi", "\u2705");
+          go("overview");
+        } catch (x2) {
+          toast("Not a DIL & DENKLEM backup", "", "\u26A0\uFE0F");
+        }
+      });
+      r.readAsText(e.target.files[0]);
+    };
+    app.onsubmit = async (e) => {
+      e.preventDefault();
+      const n = app.querySelector("#tn").value.trim(), p = app.querySelector("#tp").value;
+      if (!/^\d{4,8}$/.test(p)) {
+        app.querySelector("#err").textContent = "The PIN needs 4 to 8 digits.";
+        return;
+      }
+      addTeacher(n, await hash(p));
+      toast("Teacher added", "\xD6\u011Fretmen eklendi", "\u2705");
+      go("data");
+    };
+  }
+  function common(fn) {
+    return (e) => {
+      const nav = e.target.closest("[data-go]");
+      if (nav) return go(nav.dataset.go);
+      if (e.target.closest("[data-act=logout]")) {
+        setSession(null);
+        view = { name: "overview" };
+        return render();
+      }
+      fn(e);
+    };
+  }
+  render();
+})();
+</script>
+</body>
+</html>
