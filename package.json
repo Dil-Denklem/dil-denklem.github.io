@@ -1,0 +1,19 @@
+{
+  "name": "dil-denklem",
+  "version": "2.0.0",
+  "description": "DIL & DENKLEM: English games for young learners (Animal Safari Quiz)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "test": "node --test",
+    "build": "node tools/build.mjs",
+    "check": "npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}
