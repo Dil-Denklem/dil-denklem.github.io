@@ -1,0 +1,54 @@
+/* Teacher area: calm, dense, readable. Uses the institute's blue and orange from core/css/theme.css */
+.tbar{background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;position:sticky;top:0;z-index:5}
+.tbar b{display:block;font-size:20px;line-height:1.1}.tbar span{font-size:14px;color:#d0ebff}
+.tbar nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tbar nav button{background:#ffffff22;color:#fff;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:700}
+.tbar nav button.on{background:var(--or)}
+.tpanel{max-width:1100px;margin:0 auto;padding:16px 16px 50px}
+.tpanel.narrow{max-width:520px}
+.tpanel h2{font-size:22px;margin:24px 0 10px}
+.tpanel h3{font-size:18px;margin:14px 0 6px}
+.center{text-align:center}
+.tform{display:grid;gap:10px;align-items:end}
+.tform.row{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.tform label{display:grid;gap:4px;font-weight:700}
+.tform input,.tform select,.tform textarea{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--card);color:var(--ink)}
+.trow{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}.grow{flex:1 1 320px}
+.tlist,.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.tcard,.ccard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:start;display:flex;flex-direction:column;gap:4px;font-size:18px}
+.tcard.on{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
+.ccard b{font-size:20px}.ccard small{color:var(--soft)}
+.needs{font-size:14px;color:#c2410c}.needs.ok{color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpis div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}
+.kpis b{display:block;font-size:30px;line-height:1.1;color:var(--blue)}.kpis span{color:var(--soft);font-size:14px}
+.act{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:120px;align-items:end;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px}
+.act div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.act i{display:block;background:var(--sky);border-radius:6px 6px 0 0;min-height:2px}
+.act small{font-size:12px;color:var(--soft)}
+.pbar{display:inline-block;width:110px;height:10px;border-radius:99px;background:light-dark(#e9ecef,#23466e);overflow:hidden;vertical-align:middle;margin:0 6px}
+.pbar i{display:block;height:100%;border-radius:99px}
+.na{color:var(--soft)}
+.needlist{display:grid;gap:10px}
+.need{display:flex;gap:12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--or);border-radius:14px;padding:10px 14px}
+.need .gi{font-size:28px}.need p{margin:4px 0 0}.need small{display:block;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.scroll{overflow-x:auto}
+.heat{border-collapse:collapse;font-size:14px;min-width:100%}
+.heat th,.heat td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.heat thead th{vertical-align:bottom;height:120px;background:var(--card)}
+.heat thead th span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-weight:700}
+.heat tbody th{text-align:start;background:var(--card);position:sticky;left:0}
+.heat tbody th button{font-weight:700;color:var(--blue)}
+.heat td{color:#fff;font-weight:800;min-width:42px}
+.slist{display:grid;gap:6px}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.srow small{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px}
+.skills{display:grid;gap:6px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--card);border-radius:10px;padding:6px 10px}
+.sk small{color:var(--soft);min-width:44px;text-align:end}
+.missed{columns:2 260px;padding-left:18px}.missed small{color:var(--soft)}
+.del.danger{color:var(--no);border-color:var(--no)}
+.filebtn{cursor:pointer}
