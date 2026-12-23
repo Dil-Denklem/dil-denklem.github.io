@@ -2,7 +2,7 @@
 
 English games for young learners (2nd to 6th grade), with a teacher area that tracks each student's progress.
 
-**Live site:** https://dil-denklem.github.io/dildenklem.github.io/ · teacher area: https://dil-denklem.github.io/dildenklem.github.io/teacher/
+**Live site:** https://dil-denklem.github.io/ · teacher area: https://dil-denklem.github.io/teacher/
 
 | Folder | What it is |
 |---|---|
@@ -58,9 +58,9 @@ Install Node.js 18 or newer from nodejs.org, open a terminal in this folder, the
 
 ## Put it online with GitHub Pages (free)
 
-1. In the repository `dildenklem.github.io`, delete the old files, then **Add file → Upload files**: drag in everything inside this folder (not the folder itself) and **Commit changes**. Hidden items (`.github`, `.nojekyll`, `.gitignore`) are optional.
+1. In the repository `dil-denklem.github.io`, delete the old files, then **Add file → Upload files**: drag in everything inside this folder (not the folder itself) and **Commit changes**. Hidden items (`.github`, `.nojekyll`, `.gitignore`) are optional.
 2. **Settings → Pages**: *Deploy from a branch*, branch **main**, folder **/ (root)** (already set). Every upload then rebuilds the site.
-3. After a minute or two: `https://dil-denklem.github.io/dildenklem.github.io/` (home) and `.../teacher/` (teacher area). For the shorter `https://dil-denklem.github.io/`, rename the repository to `dil-denklem.github.io`.
+3. After a minute or two: `https://dil-denklem.github.io/` (home) and `https://dil-denklem.github.io/teacher/` (teacher area).
 
 Do not upload `node_modules` if you ran `npm install`: it is only for your computer.
 
